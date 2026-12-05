@@ -332,6 +332,9 @@
       },
       "right_burner": {
         "name": "Right burner"
+      },
+      "remote_start_granted_at_the_panel": {
+        "name": "Remote start granted at the panel"
       }
     },
     "button": {
@@ -370,6 +373,9 @@
       },
       "wake": {
         "name": "Wake"
+      },
+      "switch_the_cooktop_off": {
+        "name": "Switch the cooktop off"
       }
     },
     "number": {

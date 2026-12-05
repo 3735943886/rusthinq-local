@@ -332,6 +332,9 @@
       },
       "right_burner": {
         "name": "우측 화구"
+      },
+      "remote_start_granted_at_the_panel": {
+        "name": "원격제어"
       }
     },
     "button": {
@@ -370,6 +373,9 @@
       },
       "wake": {
         "name": "깨우기"
+      },
+      "switch_the_cooktop_off": {
+        "name": "전원 끄기"
       }
     },
     "number": {
