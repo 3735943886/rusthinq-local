@@ -320,6 +320,18 @@
       },
       "water_plus": {
         "name": "Water plus"
+      },
+      "cooking": {
+        "name": "Cooking"
+      },
+      "left_front_burner": {
+        "name": "Left front burner"
+      },
+      "left_rear_burner": {
+        "name": "Left rear burner"
+      },
+      "right_burner": {
+        "name": "Right burner"
       }
     },
     "button": {
@@ -1346,6 +1358,33 @@
           "normal": "Normal",
           "cold": "Cold"
         }
+      },
+      "left_front_burner_power_level": {
+        "name": "Left front burner power level"
+      },
+      "left_front_burner_cooking_time": {
+        "name": "Left front burner cooking time"
+      },
+      "left_front_burner_timer_remaining": {
+        "name": "Left front burner timer remaining"
+      },
+      "left_rear_burner_power_level": {
+        "name": "Left rear burner power level"
+      },
+      "left_rear_burner_cooking_time": {
+        "name": "Left rear burner cooking time"
+      },
+      "left_rear_burner_timer_remaining": {
+        "name": "Left rear burner timer remaining"
+      },
+      "right_burner_power_level": {
+        "name": "Right burner power level"
+      },
+      "right_burner_cooking_time": {
+        "name": "Right burner cooking time"
+      },
+      "right_burner_timer_remaining": {
+        "name": "Right burner timer remaining"
       }
     },
     "switch": {

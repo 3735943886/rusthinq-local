@@ -320,6 +320,18 @@
       },
       "water_plus": {
         "name": "물 추가"
+      },
+      "cooking": {
+        "name": "사용 중"
+      },
+      "left_front_burner": {
+        "name": "좌측 아래 화구"
+      },
+      "left_rear_burner": {
+        "name": "좌측 위 화구"
+      },
+      "right_burner": {
+        "name": "우측 화구"
       }
     },
     "button": {
@@ -1346,6 +1358,33 @@
           "normal": "정수",
           "cold": "냉수"
         }
+      },
+      "left_front_burner_power_level": {
+        "name": "좌측 아래 화구 화력"
+      },
+      "left_front_burner_cooking_time": {
+        "name": "좌측 아래 화구 요리시간"
+      },
+      "left_front_burner_timer_remaining": {
+        "name": "좌측 아래 화구 타이머 남은 시간"
+      },
+      "left_rear_burner_power_level": {
+        "name": "좌측 위 화구 화력"
+      },
+      "left_rear_burner_cooking_time": {
+        "name": "좌측 위 화구 요리시간"
+      },
+      "left_rear_burner_timer_remaining": {
+        "name": "좌측 위 화구 타이머 남은 시간"
+      },
+      "right_burner_power_level": {
+        "name": "우측 화구 화력"
+      },
+      "right_burner_cooking_time": {
+        "name": "우측 화구 요리시간"
+      },
+      "right_burner_timer_remaining": {
+        "name": "우측 화구 타이머 남은 시간"
       }
     },
     "switch": {
