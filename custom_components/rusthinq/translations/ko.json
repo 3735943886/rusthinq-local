@@ -417,6 +417,24 @@
       },
       "water_hardness_level": {
         "name": "제품 물 경도 레벨"
+      },
+      "left_front_burner_set_power_level": {
+        "name": "좌측 아래 화구 화력 설정"
+      },
+      "left_front_burner_set_timer": {
+        "name": "좌측 아래 화구 타이머 설정"
+      },
+      "left_rear_burner_set_power_level": {
+        "name": "좌측 위 화구 화력 설정"
+      },
+      "left_rear_burner_set_timer": {
+        "name": "좌측 위 화구 타이머 설정"
+      },
+      "right_burner_set_power_level": {
+        "name": "우측 화구 화력 설정"
+      },
+      "right_burner_set_timer": {
+        "name": "우측 화구 타이머 설정"
       }
     },
     "select": {
