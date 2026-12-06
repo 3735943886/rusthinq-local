@@ -335,6 +335,12 @@
       },
       "remote_start_granted_at_the_panel": {
         "name": "원격제어"
+      },
+      "ai_dd": {
+        "name": "AI DD 표시등"
+      },
+      "drum_light_auto": {
+        "name": "드럼 라이트 자동 켜짐"
       }
     },
     "button": {
@@ -500,7 +506,21 @@
           "athleisure_dry": "요가복 건조",
           "swimsuit_dry": "수영복 건조",
           "golf_wear_care": "골프웨어 스타일링",
-          "golf_wear_dry": "골프웨어 건조"
+          "golf_wear_dry": "골프웨어 건조",
+          "suit_uniform_sterilize": "정장/교복 살균",
+          "pants_care": "바지관리",
+          "coat_warm": "외투 데우기",
+          "blanket_warm": "담요 데우기",
+          "snow_rain_dry": "눈/비 건조",
+          "jeans_care": "청바지 관리",
+          "baby_clothes_sterilize": "아기옷 살균",
+          "doll_sterilize": "인형 살균",
+          "rainy_season_laundry_dry": "장마철 빨래 건조",
+          "uniform_care": "교복 스타일링",
+          "padding_care": "패딩 관리",
+          "thin_padding_care": "얇은 패딩 관리",
+          "thick_padding_care": "두꺼운 패딩 관리",
+          "swimwear_dry": "수영복 건조"
         }
       },
       "fan": {
@@ -804,6 +824,45 @@
         "state": {
           "standard": "표준"
         }
+      },
+      "course_for_start_unverified": {
+        "name": "시작할 코스 (미검증)",
+        "state": {
+          "auto": "자동",
+          "heavy_intensive": "강력",
+          "normal_eco": "표준",
+          "machine_clean": "통살균",
+          "dry_only": "건조단독",
+          "silent_night": "야간조용"
+        }
+      },
+      "course_for_next_start": {
+        "name": "다음 시작 코스",
+        "state": {
+          "styling_standard": "표준 스타일링",
+          "styling_ai": "인공지능 스타일링",
+          "styling_quick": "급속 스타일링",
+          "styling_intensive": "강력 스타일링",
+          "suit_coat": "정장/코트 스타일링",
+          "wool_knit": "울/니트 스타일링",
+          "fine_dust": "미세먼지 제거",
+          "sterilize_standard": "표준 살균",
+          "virus": "바이러스 살균",
+          "dress_shirts": "셔츠 한 벌 건조",
+          "auto_dry": "인공지능 건조",
+          "room_dehumidify": "실내 제습",
+          "bedding_sterilize": "침구,베개 살균",
+          "fur_leather_care": "모피/가죽 스타일링",
+          "padding_dry": "패딩 건조",
+          "padding_care": "패딩 스타일링",
+          "timed_dry": "시간 건조",
+          "snow_rain_dry": "눈/비 건조",
+          "blanket_warm": "담요 데우기",
+          "scarf_care": "목도리 스타일링",
+          "baby_clothes_sterilize": "아기옷 살균",
+          "doll_sterilize": "인형 살균",
+          "jeans_care": "청바지 스타일링"
+        }
       }
     },
     "sensor": {
@@ -830,7 +889,35 @@
           "power_failed": "정전",
           "course_complete": "코스 완료",
           "check_appliance": "제품 점검",
-          "smart_diagnosing": "스마트 진단 중"
+          "smart_diagnosing": "스마트 진단 중",
+          "on": "켜짐",
+          "dry_complete": "건조 완료",
+          "error_occurred": "에러 발생",
+          "blowing": "송풍 중",
+          "wrinkle_preventing": "구김 방지 중",
+          "detecting_weight": "무게 감지 중",
+          "steaming": "스팀 중",
+          "recognizing_garment": "의류 인식 중",
+          "condenser_auto_clean_running": "콘덴서 자동 세척 중",
+          "bedding_shake_running": "침구털기 중",
+          "condenser_care_running": "콘덴서케어 중",
+          "preparing_to_dry": "건조 준비 중",
+          "laundry_care_running": "세탁물 케어 중",
+          "dehumidifying": "제습 중",
+          "awaiting_completion": "완료 대기중",
+          "filling": "급수 중",
+          "soaking": "불림 중",
+          "prewashing": "애벌세탁 중",
+          "washing": "세탁 중",
+          "rinsing": "헹굼 중",
+          "awaiting_rinse": "배수 멈춤",
+          "spinning": "탈수 중",
+          "wash_complete": "세탁 완료",
+          "anti_freeze_standby": "동파 방지 대기",
+          "setting": "설정 중",
+          "auto_detergent_dosing": "세제 자동 투입 중",
+          "auto_softener_dosing": "유연제 자동 투입 중",
+          "detecting_soil_level": "오염도 감지 중"
         }
       },
       "course": {
@@ -875,7 +962,10 @@
           "cashmere": "캐시미어",
           "steam_dry": "스팀건조",
           "boil": "알뜰삶음",
-          "quick_14min": "소량급속"
+          "quick_14min": "소량급속",
+          "baby_clothes_sterilize": "아기옷 살균",
+          "doll_sterilize": "인형 살균",
+          "uniform_care": "교복 스타일링"
         }
       },
       "smart_course": {
@@ -932,7 +1022,9 @@
           "yoga_pilates_dry": "요가/필라테스복 건조",
           "swimwear_dry": "수영복 건조",
           "functional": "기능성",
-          "bedding_sterilize": "침구 살균"
+          "bedding_sterilize": "침구 살균",
+          "thin_padding_care": "얇은 패딩 관리",
+          "thick_padding_care": "두꺼운 패딩 관리"
         }
       },
       "remaining_time": {
@@ -1298,7 +1390,31 @@
           "steam_preparing": "스팀 준비 중",
           "refreshing": "리프레쉬 중",
           "drying": "건조 중",
-          "sterilizing": "살균 중"
+          "sterilizing": "살균 중",
+          "on": "켜짐",
+          "paused": "일시정지",
+          "detecting_weight": "무게 감지 중",
+          "filling": "급수 중",
+          "soaking": "불림 중",
+          "prewashing": "애벌세탁 중",
+          "washing": "세탁 중",
+          "rinsing": "헹굼 중",
+          "awaiting_rinse": "배수 멈춤",
+          "spinning": "탈수 중",
+          "wash_complete": "세탁 완료",
+          "wrinkle_preventing": "구김 방지 중",
+          "error_occurred": "에러 발생",
+          "anti_freeze_standby": "동파 방지 대기",
+          "running": "작동 중",
+          "setting": "설정 중",
+          "recognizing_garment": "의류 인식 중",
+          "auto_detergent_dosing": "세제 자동 투입 중",
+          "auto_softener_dosing": "유연제 자동 투입 중",
+          "detecting_soil_level": "오염도 감지 중",
+          "cleaning": "세척 중",
+          "steaming": "스팀 중",
+          "laundry_care_running": "세탁물 케어 중",
+          "awaiting_completion": "완료 대기중"
         }
       },
       "purified_water_last_dispensed": {
@@ -1348,7 +1464,8 @@
           "setting": "설정 중",
           "auto_detergent_dosing": "세제 자동 투입 중",
           "auto_softener_dosing": "유연제 자동 투입 중",
-          "detecting_soil_level": "오염도 감지 중"
+          "detecting_soil_level": "오염도 감지 중",
+          "paused": "일시정지"
         }
       },
       "sterilize_state": {
@@ -1409,6 +1526,12 @@
       },
       "right_burner_timer_remaining": {
         "name": "우측 화구 타이머 남은 시간"
+      },
+      "pm25": {
+        "name": "PM2.5"
+      },
+      "oven_status": {
+        "name": "상태"
       }
     },
     "switch": {
@@ -1507,6 +1630,12 @@
       },
       "wash_complete_light": {
         "name": "세척 완료 알림등"
+      },
+      "smart_care_fine_dust": {
+        "name": "미세먼지 맞춤"
+      },
+      "smart_care_night_care": {
+        "name": "조용히"
       }
     },
     "humidifier": {
