@@ -1041,6 +1041,145 @@
           "multi_mode_61": "멀티모드 61",
           "cloud_storage": "클라우드 보관"
         }
+      },
+      "target_course": {
+        "name": "시작할 코스",
+        "state": {
+          "bedding_shake": "침구털기",
+          "condenser_care": "콘덴서케어",
+          "tub_sterilize": "통살균",
+          "bedding": "이불",
+          "standard": "표준",
+          "downloaded_course": "다운로드 코스",
+          "styling_standard": "표준 스타일링",
+          "styling_quick": "급속 스타일링",
+          "styling_intensive": "강력 스타일링",
+          "wool_knit": "울/니트",
+          "suit_coat": "정장/코트",
+          "functionality": "기능성",
+          "sterilize_standard": "표준 살균",
+          "bedding_sterilize": "침구/베개 살균",
+          "auto_dry": "AI 건조",
+          "timed_dry_30": "시간 건조 30분",
+          "timed_dry_60": "시간 건조 60분",
+          "timed_dry_90": "시간 건조 90분",
+          "timed_dry_120": "시간 건조 120분",
+          "padding_care": "패딩 스타일링",
+          "fine_dust": "미세먼지 스타일링",
+          "virus": "바이러스 살균",
+          "jeans_care": "청바지 스타일링",
+          "fur_leather_care": "모피/가죽 스타일링",
+          "suit_uniform_sterilize": "정장/교복 살균",
+          "wool_delicate": "울/섬세",
+          "padding_refresh": "패딩리프레쉬",
+          "boil": "알뜰삶음",
+          "quick_14min": "소량급속",
+          "wool": "울/섬세"
+        }
+      },
+      "target_dry_level": {
+        "name": "건조정도",
+        "state": {
+          "off": "꺼짐",
+          "delicate": "섬세",
+          "standard": "표준",
+          "intensive": "강력"
+        }
+      },
+      "target_eco_hybrid": {
+        "name": "절약모드",
+        "state": {
+          "energy": "에너지",
+          "auto": "자동",
+          "speed": "스피드"
+        }
+      },
+      "target_wrinkle_care": {
+        "name": "구김방지",
+        "state": {
+          "off": "꺼짐",
+          "on": "켜짐"
+        }
+      },
+      "target_smart_course": {
+        "name": "스마트 코스 선택",
+        "state": {
+          "rainy_days": "장마철 빨래 건조",
+          "suit_uniform_sterilize": "정장/교복 살균",
+          "scarves": "목도리 스타일링",
+          "pants_care": "바지관리",
+          "silent": "조용조용 스타일링",
+          "coat_warm": "외투 데우기",
+          "static_removal": "정전기 제거",
+          "stored_items": "보관 스타일링",
+          "blanket_warm": "담요 데우기",
+          "dress_shirts": "셔츠 한 벌 건조",
+          "snow_rain_dry": "눈/비 건조",
+          "fur_leather_care": "모피/가죽 관리",
+          "jeans_care": "청바지 관리",
+          "baby_clothes_sterilize": "아기옷 살균",
+          "doll_sterilize": "인형 살균",
+          "wool_delicate_dry": "섬세 저온 건조",
+          "rainy_season_laundry_dry": "장마철 빨래 건조",
+          "uniform_care": "교복 스타일링",
+          "padding_care": "패딩 관리",
+          "thin_padding_care": "얇은 패딩 관리",
+          "thick_padding_care": "두꺼운 패딩 관리",
+          "silk_care": "실크 스타일링",
+          "athleisure_refresh": "요가복 스타일링",
+          "athleisure_dry": "요가복 건조",
+          "swimwear_dry": "수영복 건조",
+          "golf_wear_care": "골프웨어 스타일링",
+          "golf_wear_dry": "골프웨어 건조"
+        }
+      },
+      "target_rinse": {
+        "name": "헹굼",
+        "state": {
+          "off": "꺼짐",
+          "1x": "1회",
+          "2x": "2회",
+          "3x": "3회",
+          "4x": "4회",
+          "5x": "5회"
+        }
+      },
+      "target_soil_wash": {
+        "name": "세탁",
+        "state": {
+          "standard": "표준",
+          "intensive": "강력",
+          "prewash": "애벌"
+        }
+      },
+      "target_spin": {
+        "name": "탈수",
+        "state": {
+          "off": "꺼짐",
+          "delicate": "섬세",
+          "low": "약",
+          "mid": "중",
+          "high": "강",
+          "max": "최강",
+          "drain_only": "배수만"
+        }
+      },
+      "target_temp": {
+        "name": "물온도",
+        "state": {
+          "30": "30℃",
+          "40": "40℃",
+          "60": "60℃",
+          "95": "95℃",
+          "cold_water": "냉수"
+        }
+      },
+      "target_turbo_wash": {
+        "name": "터보샷",
+        "state": {
+          "off": "꺼짐",
+          "on": "켜짐"
+        }
       }
     },
     "sensor": {
@@ -1095,7 +1234,14 @@
           "setting": "설정 중",
           "auto_detergent_dosing": "세제 자동 투입 중",
           "auto_softener_dosing": "유연제 자동 투입 중",
-          "detecting_soil_level": "오염도 감지 중"
+          "detecting_soil_level": "오염도 감지 중",
+          "end": "완료",
+          "audible_diagnosis": "스마트 진단 중",
+          "wrinkle_care": "구김 방지 중",
+          "detecting": "감지 중",
+          "steam": "스팀 중",
+          "clothing_recognition": "의류 인식 중",
+          "pre_wash": "애벌세탁 중"
         }
       },
       "course": {
@@ -1143,7 +1289,8 @@
           "quick_14min": "소량급속",
           "baby_clothes_sterilize": "아기옷 살균",
           "doll_sterilize": "인형 살균",
-          "uniform_care": "교복 스타일링"
+          "uniform_care": "교복 스타일링",
+          "fur_leather_care_downloaded": "모피/가죽 관리"
         }
       },
       "smart_course": {
@@ -1592,7 +1739,15 @@
           "cleaning": "세척 중",
           "steaming": "스팀 중",
           "laundry_care_running": "세탁물 케어 중",
-          "awaiting_completion": "완료 대기중"
+          "awaiting_completion": "완료 대기중",
+          "off": "꺼짐",
+          "detecting": "감지 중",
+          "pre_wash": "애벌세탁 중",
+          "end": "완료",
+          "wrinkle_care": "구김 방지 중",
+          "error": "오류",
+          "clothing_recognition": "의류 인식 중",
+          "steam": "스팀 중"
         }
       },
       "purified_water_last_dispensed": {
@@ -1643,7 +1798,8 @@
           "auto_detergent_dosing": "세제 자동 투입 중",
           "auto_softener_dosing": "유연제 자동 투입 중",
           "detecting_soil_level": "오염도 감지 중",
-          "paused": "일시정지"
+          "paused": "일시정지",
+          "off": "꺼짐"
         }
       },
       "sterilize_state": {
@@ -1847,6 +2003,33 @@
           "multi_mode_60": "멀티모드 60",
           "multi_mode_61": "멀티모드 61",
           "cloud_storage": "클라우드 보관"
+        }
+      },
+      "left_front_burner_state": {
+        "name": "좌측 아래 화구 상태",
+        "state": {
+          "off": "꺼짐",
+          "cooking": "조리 중",
+          "paused": "일시정지",
+          "locked": "잠금"
+        }
+      },
+      "left_rear_burner_state": {
+        "name": "좌측 위 화구 상태",
+        "state": {
+          "off": "꺼짐",
+          "cooking": "조리 중",
+          "paused": "일시정지",
+          "locked": "잠금"
+        }
+      },
+      "right_burner_state": {
+        "name": "우측 화구 상태",
+        "state": {
+          "off": "꺼짐",
+          "cooking": "조리 중",
+          "paused": "일시정지",
+          "locked": "잠금"
         }
       }
     },

@@ -1041,6 +1041,145 @@
           "multi_mode_61": "Multi mode 61",
           "cloud_storage": "Cloud storage"
         }
+      },
+      "target_course": {
+        "name": "Target course",
+        "state": {
+          "bedding_shake": "Bedding shake",
+          "condenser_care": "Condenser care",
+          "tub_sterilize": "Tub sterilize",
+          "bedding": "Bedding",
+          "standard": "Standard",
+          "downloaded_course": "Downloaded course",
+          "styling_standard": "Styling standard",
+          "styling_quick": "Styling quick",
+          "styling_intensive": "Styling intensive",
+          "wool_knit": "Wool/knit",
+          "suit_coat": "Suit/coat",
+          "functionality": "Functional wear",
+          "sterilize_standard": "Sterilize standard",
+          "bedding_sterilize": "Bedding sterilize",
+          "auto_dry": "Auto dry",
+          "timed_dry_30": "Timed dry 30 min",
+          "timed_dry_60": "Timed dry 60 min",
+          "timed_dry_90": "Timed dry 90 min",
+          "timed_dry_120": "Timed dry 120 min",
+          "padding_care": "Padding care",
+          "fine_dust": "Fine dust",
+          "virus": "Virus",
+          "jeans_care": "Jeans care",
+          "fur_leather_care": "Fur/leather care",
+          "suit_uniform_sterilize": "Suit/uniform sterilize",
+          "wool_delicate": "Wool delicate",
+          "padding_refresh": "Padding refresh",
+          "boil": "Boil",
+          "quick_14min": "Quick 14min",
+          "wool": "Wool"
+        }
+      },
+      "target_dry_level": {
+        "name": "Target dry level",
+        "state": {
+          "off": "Off",
+          "delicate": "Delicate",
+          "standard": "Standard",
+          "intensive": "Intensive"
+        }
+      },
+      "target_eco_hybrid": {
+        "name": "Target eco hybrid",
+        "state": {
+          "energy": "Energy",
+          "auto": "Auto",
+          "speed": "Speed"
+        }
+      },
+      "target_wrinkle_care": {
+        "name": "Target wrinkle care",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "target_smart_course": {
+        "name": "Target smart course",
+        "state": {
+          "rainy_days": "Rainy days",
+          "suit_uniform_sterilize": "Suits/uniforms",
+          "scarves": "Scarves",
+          "pants_care": "Pants",
+          "silent": "Silent",
+          "coat_warm": "Coat warmer",
+          "static_removal": "Static removal",
+          "stored_items": "Stored items",
+          "blanket_warm": "Blanket warmer",
+          "dress_shirts": "Dress shirts",
+          "snow_rain_dry": "Snow/rain drying",
+          "fur_leather_care": "Fur/leather",
+          "jeans_care": "Jeans care",
+          "baby_clothes_sterilize": "Baby clothing sanitary",
+          "doll_sterilize": "Doll sanitary",
+          "wool_delicate_dry": "Wool/delicate dry",
+          "rainy_season_laundry_dry": "Rainy days",
+          "uniform_care": "Uniform",
+          "padding_care": "Padding care",
+          "thin_padding_care": "Thin padding care",
+          "thick_padding_care": "Thick padding care",
+          "silk_care": "Silk care",
+          "athleisure_refresh": "Athleisure refresh",
+          "athleisure_dry": "Athleisure dry",
+          "swimwear_dry": "Swimsuit dry",
+          "golf_wear_care": "Golf wear care",
+          "golf_wear_dry": "Golf wear dry"
+        }
+      },
+      "target_rinse": {
+        "name": "Target rinse",
+        "state": {
+          "off": "Off",
+          "1x": "1x",
+          "2x": "2x",
+          "3x": "3x",
+          "4x": "4x",
+          "5x": "5x"
+        }
+      },
+      "target_soil_wash": {
+        "name": "Target soil wash",
+        "state": {
+          "standard": "Standard",
+          "intensive": "Intensive",
+          "prewash": "Prewash"
+        }
+      },
+      "target_spin": {
+        "name": "Target spin",
+        "state": {
+          "off": "Off",
+          "delicate": "Delicate",
+          "low": "Low",
+          "mid": "Mid",
+          "high": "High",
+          "max": "Max",
+          "drain_only": "Drain only"
+        }
+      },
+      "target_temp": {
+        "name": "Target temperature",
+        "state": {
+          "30": "30",
+          "40": "40",
+          "60": "60",
+          "95": "95",
+          "cold_water": "Cold water"
+        }
+      },
+      "target_turbo_wash": {
+        "name": "Target turbo wash",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
       }
     },
     "sensor": {
@@ -1095,7 +1234,14 @@
           "setting": "Setting",
           "auto_detergent_dosing": "Auto detergent dosing",
           "auto_softener_dosing": "Auto softener dosing",
-          "detecting_soil_level": "Detecting soil level"
+          "detecting_soil_level": "Detecting soil level",
+          "end": "End",
+          "audible_diagnosis": "Smart diagnosis",
+          "wrinkle_care": "Wrinkle care",
+          "detecting": "Detecting",
+          "steam": "Steam",
+          "clothing_recognition": "Clothing recognition",
+          "pre_wash": "Pre-wash"
         }
       },
       "course": {
@@ -1143,7 +1289,8 @@
           "quick_14min": "Quick 14min",
           "baby_clothes_sterilize": "Baby clothing sanitary",
           "doll_sterilize": "Doll sanitary",
-          "uniform_care": "Uniform care"
+          "uniform_care": "Uniform care",
+          "fur_leather_care_downloaded": "Fur/leather"
         }
       },
       "smart_course": {
@@ -1592,7 +1739,15 @@
           "cleaning": "Cleaning",
           "steaming": "Steaming",
           "laundry_care_running": "Laundry care running",
-          "awaiting_completion": "Awaiting completion"
+          "awaiting_completion": "Awaiting completion",
+          "off": "Off",
+          "detecting": "Detecting",
+          "pre_wash": "Pre-wash",
+          "end": "End",
+          "wrinkle_care": "Wrinkle care",
+          "error": "Error",
+          "clothing_recognition": "Clothing recognition",
+          "steam": "Steam"
         }
       },
       "purified_water_last_dispensed": {
@@ -1643,7 +1798,8 @@
           "auto_detergent_dosing": "Auto detergent dosing",
           "auto_softener_dosing": "Auto softener dosing",
           "detecting_soil_level": "Detecting soil level",
-          "paused": "Pause"
+          "paused": "Pause",
+          "off": "Off"
         }
       },
       "sterilize_state": {
@@ -1847,6 +2003,33 @@
           "multi_mode_60": "Multi mode 60",
           "multi_mode_61": "Multi mode 61",
           "cloud_storage": "Cloud storage"
+        }
+      },
+      "left_front_burner_state": {
+        "name": "Left front burner state",
+        "state": {
+          "off": "Off",
+          "cooking": "Cooking",
+          "paused": "Paused",
+          "locked": "Locked"
+        }
+      },
+      "left_rear_burner_state": {
+        "name": "Left rear burner state",
+        "state": {
+          "off": "Off",
+          "cooking": "Cooking",
+          "paused": "Paused",
+          "locked": "Locked"
+        }
+      },
+      "right_burner_state": {
+        "name": "Right burner state",
+        "state": {
+          "off": "Off",
+          "cooking": "Cooking",
+          "paused": "Paused",
+          "locked": "Locked"
         }
       }
     },
