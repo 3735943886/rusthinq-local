@@ -1264,7 +1264,7 @@
           "ready": "Ready",
           "cleaning": "Cleaning",
           "drum_clean": "Drum clean",
-          "dispenser_cleaning": "Dispenser cleaning"
+          "ezdispense_cleaning": "EZDispense cleaning"
         }
       },
       "course": {
@@ -1724,7 +1724,7 @@
           "laundry_care_running": "Laundry care running",
           "awaiting_completion": "Awaiting completion",
           "drum_clean": "Drum clean",
-          "dispenser_cleaning": "Dispenser cleaning"
+          "ezdispense_cleaning": "EZDispense cleaning"
         }
       },
       "previous_status": {
@@ -1776,7 +1776,7 @@
           "clothing_recognition": "Clothing recognition",
           "steam": "Steam",
           "drum_clean": "Drum clean",
-          "dispenser_cleaning": "Dispenser cleaning"
+          "ezdispense_cleaning": "EZDispense cleaning"
         }
       },
       "purified_water_last_dispensed": {

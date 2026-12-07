@@ -1264,7 +1264,7 @@
           "ready": "준비",
           "cleaning": "청소 중",
           "drum_clean": "세척 중",
-          "dispenser_cleaning": "세척 중"
+          "ezdispense_cleaning": "세척 중"
         }
       },
       "course": {
@@ -1724,7 +1724,7 @@
           "laundry_care_running": "세탁물 케어 중",
           "awaiting_completion": "완료 대기중",
           "drum_clean": "세척 중",
-          "dispenser_cleaning": "세척 중"
+          "ezdispense_cleaning": "세척 중"
         }
       },
       "previous_status": {
@@ -1776,7 +1776,7 @@
           "clothing_recognition": "의류 인식 중",
           "steam": "스팀 중",
           "drum_clean": "세척 중",
-          "dispenser_cleaning": "세척 중"
+          "ezdispense_cleaning": "세척 중"
         }
       },
       "purified_water_last_dispensed": {
