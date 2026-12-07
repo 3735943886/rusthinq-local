@@ -441,6 +441,12 @@
       },
       "right_burner_set_timer": {
         "name": "Right burner set timer"
+      },
+      "fridge_temperature": {
+        "name": "Fridge temperature"
+      },
+      "freezer_temperature": {
+        "name": "Freezer temperature"
       }
     },
     "select": {
@@ -948,7 +954,10 @@
       "vane_position": {
         "name": "Vane position",
         "state": {
-          "standard": "Standard"
+          "standard": "Standard",
+          "focus_top": "Focus top",
+          "focus_middle": "Focus middle",
+          "focus_bottom": "Focus bottom"
         }
       },
       "course_for_start_unverified": {
@@ -1179,6 +1188,16 @@
         "state": {
           "off": "Off",
           "on": "On"
+        }
+      },
+      "alarm_sound": {
+        "name": "Alarm sound",
+        "state": {
+          "default": "Default",
+          "sound_1": "Sound 1",
+          "sound_2": "Sound 2",
+          "sound_3": "Sound 3",
+          "sound_4": "Sound 4"
         }
       }
     },
@@ -2031,6 +2050,16 @@
           "paused": "Paused",
           "locked": "Locked"
         }
+      },
+      "fresh_air_filter": {
+        "name": "Fresh air filter",
+        "state": {
+          "off": "Off",
+          "auto": "Auto",
+          "power": "Power",
+          "replace": "Replace",
+          "smart_on": "Smart on"
+        }
       }
     },
     "switch": {
@@ -2135,6 +2164,12 @@
       },
       "smart_care_night_care": {
         "name": "Smart care nightcare"
+      },
+      "express_freeze": {
+        "name": "Express freeze"
+      },
+      "button_sound": {
+        "name": "Button sound"
       }
     },
     "humidifier": {
