@@ -1260,7 +1260,11 @@
           "detecting": "Detecting",
           "steam": "Steam",
           "clothing_recognition": "Clothing recognition",
-          "pre_wash": "Pre-wash"
+          "pre_wash": "Pre-wash",
+          "ready": "Ready",
+          "cleaning": "Cleaning",
+          "drum_clean": "Drum clean",
+          "dispenser_cleaning": "Dispenser cleaning"
         }
       },
       "course": {
@@ -1309,7 +1313,9 @@
           "baby_clothes_sterilize": "Baby clothing sanitary",
           "doll_sterilize": "Doll sanitary",
           "uniform_care": "Uniform care",
-          "fur_leather_care_downloaded": "Fur/leather"
+          "fur_leather_care_downloaded": "Fur/leather",
+          "wool": "Wool",
+          "wool_delicate": "Wool delicate"
         }
       },
       "smart_course": {
@@ -1448,7 +1454,9 @@
           "abnormal_voltage": "Abnormal voltage",
           "de4_error": "De4 error",
           "vibration_sensor_fault": "Vibration sensor fault",
-          "pf_error": "Pf error"
+          "pf_error": "Pf error",
+          "not_draining": "Not draining",
+          "door_not_closed": "Door not closed"
         }
       },
       "auto_dry_remaining": {
@@ -1712,10 +1720,11 @@
           "auto_detergent_dosing": "Auto detergent dosing",
           "auto_softener_dosing": "Auto softener dosing",
           "detecting_soil_level": "Detecting soil level",
-          "cleaning": "Cleaning",
           "steaming": "Steaming",
           "laundry_care_running": "Laundry care running",
-          "awaiting_completion": "Awaiting completion"
+          "awaiting_completion": "Awaiting completion",
+          "drum_clean": "Drum clean",
+          "dispenser_cleaning": "Dispenser cleaning"
         }
       },
       "previous_status": {
@@ -1755,7 +1764,6 @@
           "auto_detergent_dosing": "Auto detergent dosing",
           "auto_softener_dosing": "Auto softener dosing",
           "detecting_soil_level": "Detecting soil level",
-          "cleaning": "Cleaning",
           "steaming": "Steaming",
           "laundry_care_running": "Laundry care running",
           "awaiting_completion": "Awaiting completion",
@@ -1766,7 +1774,9 @@
           "wrinkle_care": "Wrinkle care",
           "error": "Error",
           "clothing_recognition": "Clothing recognition",
-          "steam": "Steam"
+          "steam": "Steam",
+          "drum_clean": "Drum clean",
+          "dispenser_cleaning": "Dispenser cleaning"
         }
       },
       "purified_water_last_dispensed": {

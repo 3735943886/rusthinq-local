@@ -1260,7 +1260,11 @@
           "detecting": "감지 중",
           "steam": "스팀 중",
           "clothing_recognition": "의류 인식 중",
-          "pre_wash": "애벌세탁 중"
+          "pre_wash": "애벌세탁 중",
+          "ready": "준비",
+          "cleaning": "청소 중",
+          "drum_clean": "세척 중",
+          "dispenser_cleaning": "세척 중"
         }
       },
       "course": {
@@ -1309,7 +1313,9 @@
           "baby_clothes_sterilize": "아기옷 살균",
           "doll_sterilize": "인형 살균",
           "uniform_care": "교복 스타일링",
-          "fur_leather_care_downloaded": "모피/가죽 관리"
+          "fur_leather_care_downloaded": "모피/가죽 관리",
+          "wool": "울/섬세",
+          "wool_delicate": "울/섬세"
         }
       },
       "smart_course": {
@@ -1448,7 +1454,9 @@
           "abnormal_voltage": "비정상 전압 인가 (PS)",
           "de4_error": "dE4 에러",
           "vibration_sensor_fault": "vS 에러",
-          "pf_error": "PF 에러"
+          "pf_error": "PF 에러",
+          "not_draining": "배수 에러",
+          "door_not_closed": "문 열림 에러"
         }
       },
       "auto_dry_remaining": {
@@ -1712,10 +1720,11 @@
           "auto_detergent_dosing": "세제 자동 투입 중",
           "auto_softener_dosing": "유연제 자동 투입 중",
           "detecting_soil_level": "오염도 감지 중",
-          "cleaning": "세척 중",
           "steaming": "스팀 중",
           "laundry_care_running": "세탁물 케어 중",
-          "awaiting_completion": "완료 대기중"
+          "awaiting_completion": "완료 대기중",
+          "drum_clean": "세척 중",
+          "dispenser_cleaning": "세척 중"
         }
       },
       "previous_status": {
@@ -1755,7 +1764,6 @@
           "auto_detergent_dosing": "세제 자동 투입 중",
           "auto_softener_dosing": "유연제 자동 투입 중",
           "detecting_soil_level": "오염도 감지 중",
-          "cleaning": "세척 중",
           "steaming": "스팀 중",
           "laundry_care_running": "세탁물 케어 중",
           "awaiting_completion": "완료 대기중",
@@ -1766,7 +1774,9 @@
           "wrinkle_care": "구김 방지 중",
           "error": "오류",
           "clothing_recognition": "의류 인식 중",
-          "steam": "스팀 중"
+          "steam": "스팀 중",
+          "drum_clean": "세척 중",
+          "dispenser_cleaning": "세척 중"
         }
       },
       "purified_water_last_dispensed": {
