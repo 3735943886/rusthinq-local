@@ -2135,6 +2135,9 @@
       },
       "smart_care_night_care": {
         "name": "Smart care nightcare"
+      },
+      "do_not_disturb": {
+        "name": "Do not disturb"
       }
     },
     "humidifier": {
@@ -2173,6 +2176,12 @@
       },
       "night_care_start_hh_mm_on_the_half_hour": {
         "name": "Night-care start (HH:MM, on the half hour)"
+      },
+      "do_not_disturb_start_hh_mm_24_hour": {
+        "name": "Do not disturb start (HH:MM, 24-hour)"
+      },
+      "do_not_disturb_end_hh_mm_24_hour": {
+        "name": "Do not disturb end (HH:MM, 24-hour)"
       }
     }
   },
