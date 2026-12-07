@@ -441,6 +441,12 @@
       },
       "right_burner_set_timer": {
         "name": "우측 화구 타이머 설정"
+      },
+      "fridge_temperature": {
+        "name": "냉장실 온도"
+      },
+      "freezer_temperature": {
+        "name": "냉동실 온도"
       }
     },
     "select": {
@@ -948,7 +954,10 @@
       "vane_position": {
         "name": "바람 방향",
         "state": {
-          "standard": "표준"
+          "standard": "표준",
+          "focus_top": "상단 집중",
+          "focus_middle": "중간 집중",
+          "focus_bottom": "하단 집중"
         }
       },
       "course_for_start_unverified": {
@@ -1179,6 +1188,16 @@
         "state": {
           "off": "꺼짐",
           "on": "켜짐"
+        }
+      },
+      "alarm_sound": {
+        "name": "제품 알림음",
+        "state": {
+          "default": "기본음",
+          "sound_1": "알림음1",
+          "sound_2": "알림음2",
+          "sound_3": "알림음3",
+          "sound_4": "알림음4"
         }
       }
     },
@@ -2031,6 +2050,16 @@
           "paused": "일시정지",
           "locked": "잠금"
         }
+      },
+      "fresh_air_filter": {
+        "name": "청정탈취 필터",
+        "state": {
+          "off": "꺼짐",
+          "auto": "자동",
+          "power": "파워",
+          "replace": "교체 필요",
+          "smart_on": "스마트 안심 보관 중"
+        }
       }
     },
     "switch": {
@@ -2135,6 +2164,12 @@
       },
       "smart_care_night_care": {
         "name": "조용히"
+      },
+      "express_freeze": {
+        "name": "특급 냉동"
+      },
+      "button_sound": {
+        "name": "버튼음"
       },
       "do_not_disturb": {
         "name": "방해 금지"
