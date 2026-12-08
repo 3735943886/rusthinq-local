@@ -47,6 +47,7 @@ from . import (  # noqa: F401
     siren,
     switch,
     text,
+    time,
     vacuum,
     valve,
 )
