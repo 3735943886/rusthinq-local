@@ -2073,6 +2073,9 @@
       }
     },
     "switch": {
+      "auto_air_purify_start_notification": {
+        "name": "Auto air purify start notification"
+      },
       "store": {
         "name": "Store"
       },

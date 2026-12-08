@@ -2073,6 +2073,9 @@
       }
     },
     "switch": {
+      "auto_air_purify_start_notification": {
+        "name": "공기청정 ON 시작 알림"
+      },
       "store": {
         "name": "보관"
       },
