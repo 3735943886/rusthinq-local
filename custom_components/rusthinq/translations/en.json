@@ -2183,6 +2183,9 @@
       },
       "do_not_disturb": {
         "name": "Do not disturb"
+      },
+      "auto_air_purify_do_not_disturb": {
+        "name": "Auto air purify do not disturb"
       }
     },
     "humidifier": {
@@ -2241,6 +2244,18 @@
       },
       "do_not_disturb_end_hh_mm_24_hour": {
         "name": "Do not disturb end (HH:MM, 24-hour)"
+      },
+      "auto_air_purify_do_not_disturb_start": {
+        "name": "Auto air purify do not disturb start"
+      },
+      "auto_air_purify_do_not_disturb_end": {
+        "name": "Auto air purify do not disturb end"
+      },
+      "night_care_start_on_the_half_hour": {
+        "name": "Night-care start (on the half hour)"
+      },
+      "night_care_end_on_the_half_hour": {
+        "name": "Night-care end (on the half hour)"
       }
     }
   },

@@ -2183,6 +2183,9 @@
       },
       "do_not_disturb": {
         "name": "방해 금지"
+      },
+      "auto_air_purify_do_not_disturb": {
+        "name": "공기청정 ON 방해 금지"
       }
     },
     "humidifier": {
@@ -2241,6 +2244,18 @@
       },
       "do_not_disturb_end_hh_mm_24_hour": {
         "name": "방해 금지 종료 시간 (HH:MM, 24시간)"
+      },
+      "auto_air_purify_do_not_disturb_start": {
+        "name": "공기청정 ON 방해 금지 시작 시간"
+      },
+      "auto_air_purify_do_not_disturb_end": {
+        "name": "공기청정 ON 방해 금지 종료 시간"
+      },
+      "night_care_start_on_the_half_hour": {
+        "name": "조용히 시작 (30분 단위)"
+      },
+      "night_care_end_on_the_half_hour": {
+        "name": "조용히 끝 (30분 단위)"
       }
     }
   },
