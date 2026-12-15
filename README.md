@@ -216,6 +216,14 @@ for everyone.
   diagnostics, the devices as rusthinq lists them, the daemon's last log lines, and per appliance its descriptor and
   current values. Credentials are left out.
 
+## Translations
+
+Entity names and states (English and Korean) come from
+[ildevice-translations](https://github.com/3735943886/ildevice-translations), shared with ildevice-homeassistant and
+other ildevice consumers. To fix a name or add a language, open a pull request there; this repository takes it with
+the next ildevice-homeassistant release. Only the integration's own entities (LG bridge, Driver, Firmware and the
+like) and its setup screens are translated here.
+
 ## The `rusthinq` package
 
 The daemon binaries are published on PyPI as [`rusthinq`](https://pypi.org/project/rusthinq/), built from rusthinq's
