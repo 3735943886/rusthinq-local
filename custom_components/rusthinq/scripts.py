@@ -27,9 +27,9 @@ from pathlib import Path
 import aiohttp
 
 REPOSITORY = "3735943886/rusthinq-scripts"
-RELEASE = "2026.12.08"
+RELEASE = "2026.12.15"
 """The pinned dated release of rusthinq-scripts; move it together with `COMMIT`."""
-COMMIT = "9112f5d84dba16034be3353c46934eda18fd12db"
+COMMIT = "cd27640f929212f6b64149eb52af5d5ea9c117aa"
 """The commit `RELEASE` tags. Downloads are by commit, so a moved tag cannot change what is installed."""
 DOWNLOAD_TIMEOUT = aiohttp.ClientTimeout(total=120)
 RELEASE_FILES = ".release-files"
