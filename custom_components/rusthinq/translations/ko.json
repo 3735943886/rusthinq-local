@@ -99,6 +99,7 @@
           "logout": "로그아웃",
           "refresh": "저장된 자격 증명으로 다시 로그인",
           "reset": "rusthinq 데이터 초기화",
+          "settings": "설정",
           "backup": "백업 다운로드"
         }
       },
@@ -129,11 +130,32 @@
         "data": {
           "confirm_reset": "확인했습니다. rusthinq 데이터를 지우고 새 CA를 만듭니다"
         }
+      },
+      "settings": {
+        "title": "설정",
+        "description": "변경 사항을 저장하면 rusthinq가 재시작됩니다.",
+        "sections": {
+          "advanced": {
+            "name": "고급: LG 브리지 DNS",
+            "description": "LG 브리지가 LG 서버 주소를 찾을 때 쓰는 DNS 서버입니다. 기본값(Cloudflare, Google DNS-over-HTTPS)은 LG 도메인을 rusthinq로 돌리는 로컬 DNS 설정을 우회합니다. 네트워크에서 이 서버들을 막을 때만 바꾸세요.",
+            "data": {
+              "system_resolver": "시스템 리졸버 사용",
+              "bridge_dns": "DNS 서버"
+            },
+            "data_description": {
+              "system_resolver": "아래 목록을 무시하고 Home Assistant와 같은 방식으로 LG 서버 주소를 찾습니다. 이 호스트의 리졸버가 LG 도메인을 rusthinq로 돌리지 않을 때만 쓰세요. 돌린다면 브리지가 rusthinq 자신에게 다시 연결됩니다.",
+              "bridge_dns": "위에서부터 차례로 시도합니다. 각 항목은 DNS-over-HTTPS URL(https://…) 또는 일반 DNS 서버(IP 또는 IP:포트)입니다. 공유기가 자체 리졸버로 돌리는 일반 DNS 서버는 로컬 설정 값을 돌려주므로, DNS-over-HTTPS URL을 쓰면 이 문제를 피할 수 있습니다."
+            }
+          }
+        }
       }
     },
     "error": {
       "cloud_failed": "rusthinq가 처리하지 못했습니다: {problem}",
-      "reset_required": "초기화하려면 확인란을 선택하세요."
+      "reset_required": "초기화하려면 확인란을 선택하세요.",
+      "bridge_dns_empty": "DNS 서버를 하나 이상 입력하거나 시스템 리졸버를 선택하세요.",
+      "bridge_dns_too_many": "DNS 서버는 최대 {max}개까지 입력할 수 있습니다.",
+      "bridge_dns_invalid": "DNS-over-HTTPS URL이나 DNS 서버 주소가 아닙니다: {problem}"
     },
     "abort": {
       "no_bridge": "이 rusthinq에는 LG 브리지가 없습니다.",
@@ -144,6 +166,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "activity": {
+        "name": "동작 상태"
+      },
       "add_garment": {
         "name": "빨래 추가"
       },
@@ -218,6 +243,12 @@
       },
       "average_power_last_15_min": {
         "name": "평균 전력 (15분)"
+      },
+      "battery": {
+        "name": "배터리"
+      },
+      "battery_level": {
+        "name": "배터리 잔량"
       },
       "bottom_compartment_mode": {
         "name": "하칸"
@@ -545,6 +576,9 @@
       },
       "one_touch_deodorize": {
         "name": "원터치 탈취"
+      },
+      "operation_state": {
+        "name": "작동 상태"
       },
       "oven_state": {
         "name": "상태"
@@ -884,6 +918,9 @@
       }
     },
     "button": {
+      "activity": {
+        "name": "동작 상태"
+      },
       "add_garment": {
         "name": "빨래 추가"
       },
@@ -958,6 +995,12 @@
       },
       "average_power_last_15_min": {
         "name": "평균 전력 (15분)"
+      },
+      "battery": {
+        "name": "배터리"
+      },
+      "battery_level": {
+        "name": "배터리 잔량"
       },
       "bottom_compartment_mode": {
         "name": "하칸"
@@ -1285,6 +1328,9 @@
       },
       "one_touch_deodorize": {
         "name": "원터치 탈취"
+      },
+      "operation_state": {
+        "name": "작동 상태"
       },
       "oven_state": {
         "name": "상태"
@@ -1637,6 +1683,9 @@
       }
     },
     "event": {
+      "activity": {
+        "name": "동작 상태"
+      },
       "add_garment": {
         "name": "빨래 추가"
       },
@@ -1711,6 +1760,12 @@
       },
       "average_power_last_15_min": {
         "name": "평균 전력 (15분)"
+      },
+      "battery": {
+        "name": "배터리"
+      },
+      "battery_level": {
+        "name": "배터리 잔량"
       },
       "bottom_compartment_mode": {
         "name": "하칸"
@@ -2070,6 +2125,9 @@
       "one_touch_deodorize": {
         "name": "원터치 탈취"
       },
+      "operation_state": {
+        "name": "작동 상태"
+      },
       "oven_state": {
         "name": "상태"
       },
@@ -2413,6 +2471,9 @@
       }
     },
     "image": {
+      "activity": {
+        "name": "동작 상태"
+      },
       "add_garment": {
         "name": "빨래 추가"
       },
@@ -2487,6 +2548,12 @@
       },
       "average_power_last_15_min": {
         "name": "평균 전력 (15분)"
+      },
+      "battery": {
+        "name": "배터리"
+      },
+      "battery_level": {
+        "name": "배터리 잔량"
       },
       "bottom_compartment_mode": {
         "name": "하칸"
@@ -2814,6 +2881,9 @@
       },
       "one_touch_deodorize": {
         "name": "원터치 탈취"
+      },
+      "operation_state": {
+        "name": "작동 상태"
       },
       "oven_state": {
         "name": "상태"
@@ -3144,6 +3214,9 @@
       }
     },
     "number": {
+      "activity": {
+        "name": "동작 상태"
+      },
       "add_garment": {
         "name": "빨래 추가"
       },
@@ -3218,6 +3291,12 @@
       },
       "average_power_last_15_min": {
         "name": "평균 전력 (15분)"
+      },
+      "battery": {
+        "name": "배터리"
+      },
+      "battery_level": {
+        "name": "배터리 잔량"
       },
       "bottom_compartment_mode": {
         "name": "하칸"
@@ -3545,6 +3624,9 @@
       },
       "one_touch_deodorize": {
         "name": "원터치 탈취"
+      },
+      "operation_state": {
+        "name": "작동 상태"
       },
       "oven_state": {
         "name": "상태"
@@ -3875,6 +3957,17 @@
       }
     },
     "select": {
+      "activity": {
+        "name": "동작 상태",
+        "state": {
+          "cleaning": "청소 중",
+          "docked": "충전대",
+          "error": "오류",
+          "idle": "대기 중",
+          "paused": "일시정지",
+          "returning": "충전대로 복귀 중"
+        }
+      },
       "add_garment": {
         "name": "빨래 추가"
       },
@@ -3994,6 +4087,18 @@
       },
       "average_power_last_15_min": {
         "name": "평균 전력 (15분)"
+      },
+      "battery": {
+        "name": "배터리"
+      },
+      "battery_level": {
+        "name": "배터리 잔량",
+        "state": {
+          "critical": "매우 부족",
+          "high": "충분",
+          "low": "부족",
+          "medium": "보통"
+        }
       },
       "bottom_compartment_mode": {
         "name": "하칸",
@@ -4888,6 +4993,15 @@
       },
       "one_touch_deodorize": {
         "name": "원터치 탈취"
+      },
+      "operation_state": {
+        "name": "작동 상태",
+        "state": {
+          "error": "오류",
+          "paused": "일시정지",
+          "running": "작동 중",
+          "stopped": "정지"
+        }
       },
       "oven_state": {
         "name": "상태"
@@ -5813,6 +5927,17 @@
       }
     },
     "sensor": {
+      "activity": {
+        "name": "동작 상태",
+        "state": {
+          "cleaning": "청소 중",
+          "docked": "충전대",
+          "error": "오류",
+          "idle": "대기 중",
+          "paused": "일시정지",
+          "returning": "충전대로 복귀 중"
+        }
+      },
       "add_garment": {
         "name": "빨래 추가"
       },
@@ -5932,6 +6057,18 @@
       },
       "average_power_last_15_min": {
         "name": "평균 전력 (15분)"
+      },
+      "battery": {
+        "name": "배터리"
+      },
+      "battery_level": {
+        "name": "배터리 잔량",
+        "state": {
+          "critical": "매우 부족",
+          "high": "충분",
+          "low": "부족",
+          "medium": "보통"
+        }
       },
       "bottom_compartment_mode": {
         "name": "하칸",
@@ -6826,6 +6963,15 @@
       },
       "one_touch_deodorize": {
         "name": "원터치 탈취"
+      },
+      "operation_state": {
+        "name": "작동 상태",
+        "state": {
+          "error": "오류",
+          "paused": "일시정지",
+          "running": "작동 중",
+          "stopped": "정지"
+        }
       },
       "oven_state": {
         "name": "상태"
@@ -7763,6 +7909,9 @@
       }
     },
     "switch": {
+      "activity": {
+        "name": "동작 상태"
+      },
       "add_garment": {
         "name": "빨래 추가"
       },
@@ -7837,6 +7986,12 @@
       },
       "average_power_last_15_min": {
         "name": "평균 전력 (15분)"
+      },
+      "battery": {
+        "name": "배터리"
+      },
+      "battery_level": {
+        "name": "배터리 잔량"
       },
       "bottom_compartment_mode": {
         "name": "하칸"
@@ -8164,6 +8319,9 @@
       },
       "one_touch_deodorize": {
         "name": "원터치 탈취"
+      },
+      "operation_state": {
+        "name": "작동 상태"
       },
       "oven_state": {
         "name": "상태"
@@ -8497,6 +8655,9 @@
       }
     },
     "text": {
+      "activity": {
+        "name": "동작 상태"
+      },
       "add_garment": {
         "name": "빨래 추가"
       },
@@ -8571,6 +8732,12 @@
       },
       "average_power_last_15_min": {
         "name": "평균 전력 (15분)"
+      },
+      "battery": {
+        "name": "배터리"
+      },
+      "battery_level": {
+        "name": "배터리 잔량"
       },
       "bottom_compartment_mode": {
         "name": "하칸"
@@ -8898,6 +9065,9 @@
       },
       "one_touch_deodorize": {
         "name": "원터치 탈취"
+      },
+      "operation_state": {
+        "name": "작동 상태"
       },
       "oven_state": {
         "name": "상태"
@@ -9228,6 +9398,9 @@
       }
     },
     "time": {
+      "activity": {
+        "name": "동작 상태"
+      },
       "add_garment": {
         "name": "빨래 추가"
       },
@@ -9302,6 +9475,12 @@
       },
       "average_power_last_15_min": {
         "name": "평균 전력 (15분)"
+      },
+      "battery": {
+        "name": "배터리"
+      },
+      "battery_level": {
+        "name": "배터리 잔량"
       },
       "bottom_compartment_mode": {
         "name": "하칸"
@@ -9629,6 +9808,9 @@
       },
       "one_touch_deodorize": {
         "name": "원터치 탈취"
+      },
+      "operation_state": {
+        "name": "작동 상태"
       },
       "oven_state": {
         "name": "상태"

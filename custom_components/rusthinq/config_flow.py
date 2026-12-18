@@ -10,12 +10,14 @@ There is one embedded entry per Home Assistant. Its ports are checked here, befo
 
 The options flow signs the daemon in to LG and out again, as the rusthinq dashboard does: rusthinq returns LG's sign-in
 address, the user signs in in a browser and pastes the address it ends on (`login/iabClose`). It also points to the
-backup page (`panel.py`).
+backup page (`panel.py`), and sets the DNS servers the LG bridge resolves LG's names through (`bridge_dns`).
 """
 
 from __future__ import annotations
 
+import ipaddress
 from typing import Any
+from urllib.parse import urlsplit
 
 import aiohttp
 import voluptuous as vol
@@ -23,6 +25,7 @@ from homeassistant.components.file_upload import process_uploaded_file
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import callback
+from homeassistant.data_entry_flow import section
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     FileSelector,
@@ -49,7 +52,7 @@ from .const import (
     DOMAIN,
     MODE_EMBEDDED,
 )
-from .embedded import busy_ports, data_dir, reset_data
+from .embedded import DEFAULT_SETTINGS, busy_ports, data_dir, reset_data
 from .panel import PANEL_PATH
 from .retained import RetainedStore
 
@@ -257,6 +260,51 @@ def _origin_placeholders(origin: migrate.Origin) -> dict[str, str]:
 
 
 COUNTRY = vol.All(str, vol.Strip, vol.Upper, vol.Match(r"^[A-Z]{2}$"))
+STEP_SETTINGS = "settings"
+SECTION_ADVANCED = "advanced"
+CONF_BRIDGE_DNS = "bridge_dns"
+CONF_SYSTEM_RESOLVER = "system_resolver"
+MAX_DNS_SERVERS = 8
+"""rusthinq refuses more (`rusthinq_bridge::resolver`)."""
+
+
+def dns_server_ok(entry: str) -> bool:
+    """Whether rusthinq takes `entry` as a bridge DNS server: a DNS-over-HTTPS URL (`https://...`) or a plain DNS
+    server address, `IP` or `IP:port` (`[IPv6]:port`), as `rusthinq_bridge::resolver` parses it. A typo is caught in
+    the form, not when the daemon refuses to start."""
+    if entry.startswith("https://"):
+        try:
+            return bool(urlsplit(entry).hostname)
+        except ValueError:
+            return False
+    try:
+        ipaddress.ip_address(entry)
+        return True
+    except ValueError:
+        pass
+    host, colon, port = entry.rpartition(":")
+    if not colon or not port.isdigit() or int(port) > 65535:
+        return False
+    try:
+        if host.startswith("[") and host.endswith("]"):
+            ipaddress.IPv6Address(host[1:-1])
+        else:
+            ipaddress.IPv4Address(host)
+    except ValueError:
+        return False
+    return True
+
+
+def _settings_schema(servers: list[str], system: bool) -> vol.Schema:
+    return vol.Schema({
+        vol.Required(SECTION_ADVANCED): section(
+            vol.Schema({
+                vol.Required(CONF_SYSTEM_RESOLVER, default=system): bool,
+                vol.Required(CONF_BRIDGE_DNS, default=servers): TextSelector(TextSelectorConfig(multiple=True)),
+            }),
+            {"collapsed": True},
+        ),
+    })
 
 
 class LgAccountFlow(OptionsFlow):
@@ -274,8 +322,9 @@ class LgAccountFlow(OptionsFlow):
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if self.config_entry.state is not ConfigEntryState.LOADED:
-            # The backup reads files on disk, and is most wanted when the daemon cannot start.
-            return self.async_show_menu(step_id="init", menu_options=["backup"],
+            # The backup reads files on disk, and is most wanted when the daemon cannot start; the settings may be
+            # why it cannot reach LG.
+            return self.async_show_menu(step_id="init", menu_options=[STEP_SETTINGS, "backup"],
                                         description_placeholders={"state": "not running", "error": "none"})
         account = self._client.account
         signed_in = bool(account.get("loggedIn"))
@@ -284,11 +333,52 @@ class LgAccountFlow(OptionsFlow):
             menu_options = []
         return self.async_show_menu(
             step_id="init",
-            menu_options=menu_options + ["backup", "reset"],
+            menu_options=menu_options + [STEP_SETTINGS, "backup", "reset"],
             description_placeholders={
                 "state": f"signed in ({account.get('country') or '?'})" if signed_in else "not signed in",
                 "error": account.get("error") or "none",
             },
+        )
+
+    async def async_step_settings(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """The bridge's DNS servers: the default DoH servers, others the network allows, or the system resolver (an
+        empty `bridge_dns`, as rusthinq reads it). A list equal to the default is not stored, so the entry follows the
+        default. Saving a change reloads the entry, which rewrites `config.toml` and restarts the daemon."""
+        entry = self.config_entry
+        settings = dict(entry.data.get(CONF_SETTINGS) or {})
+        current = settings.get(CONF_BRIDGE_DNS, DEFAULT_SETTINGS[CONF_BRIDGE_DNS])
+        errors: dict[str, str] = {}
+        placeholders = {"problem": "", "max": str(MAX_DNS_SERVERS)}
+        servers = list(current) or list(DEFAULT_SETTINGS[CONF_BRIDGE_DNS])
+        system = not current
+        if user_input is not None:
+            advanced = user_input.get(SECTION_ADVANCED) or {}
+            system = bool(advanced.get(CONF_SYSTEM_RESOLVER, False))
+            servers = [server.strip() for server in advanced.get(CONF_BRIDGE_DNS) or () if server.strip()]
+            if system:
+                chosen: list[str] = []
+            elif not servers:
+                errors["base"] = "bridge_dns_empty"
+            elif len(servers) > MAX_DNS_SERVERS:
+                errors["base"] = "bridge_dns_too_many"
+            elif bad := [server for server in servers if not dns_server_ok(server)]:
+                errors["base"] = "bridge_dns_invalid"
+                placeholders["problem"] = ", ".join(bad)
+            else:
+                chosen = servers
+            if not errors:
+                if chosen != current:
+                    if chosen == DEFAULT_SETTINGS[CONF_BRIDGE_DNS]:
+                        settings.pop(CONF_BRIDGE_DNS, None)
+                    else:
+                        settings[CONF_BRIDGE_DNS] = chosen
+                    self.hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_SETTINGS: settings})
+                    self.hass.config_entries.async_schedule_reload(entry.entry_id)
+                return self._done()
+            servers = servers or list(DEFAULT_SETTINGS[CONF_BRIDGE_DNS])
+        return self.async_show_form(
+            step_id=STEP_SETTINGS, data_schema=_settings_schema(servers, system), errors=errors,
+            description_placeholders=placeholders,
         )
 
     async def async_step_backup(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:

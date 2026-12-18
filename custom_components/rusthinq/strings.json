@@ -99,6 +99,7 @@
           "logout": "Sign out",
           "refresh": "Sign in again with the saved credentials",
           "reset": "Reset rusthinq data",
+          "settings": "Settings",
           "backup": "Download a backup"
         }
       },
@@ -129,11 +130,32 @@
         "data": {
           "confirm_reset": "I understand; erase rusthinq data and create a new CA"
         }
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Saving a change restarts rusthinq.",
+        "sections": {
+          "advanced": {
+            "name": "Advanced: LG bridge DNS",
+            "description": "The DNS servers the LG bridge looks up LG's servers through. The defaults (Cloudflare and Google DNS-over-HTTPS) get past a local DNS override that points LG's names at rusthinq. Change them only if your network blocks those servers.",
+            "data": {
+              "system_resolver": "Use the system resolver",
+              "bridge_dns": "DNS servers"
+            },
+            "data_description": {
+              "system_resolver": "Look up LG's servers as Home Assistant does, ignoring the list below. Only if this host's resolver does not redirect LG's names to rusthinq: then the bridge would connect back to rusthinq.",
+              "bridge_dns": "Tried in order. Each is a DNS-over-HTTPS URL (https://…) or a plain DNS server (IP or IP:port). A plain server your router redirects to its own resolver returns the local override; a DNS-over-HTTPS URL avoids that."
+            }
+          }
+        }
       }
     },
     "error": {
       "cloud_failed": "rusthinq could not do that: {problem}",
-      "reset_required": "Select the confirmation box to reset rusthinq."
+      "reset_required": "Select the confirmation box to reset rusthinq.",
+      "bridge_dns_empty": "Enter at least one DNS server, or select the system resolver.",
+      "bridge_dns_too_many": "Enter at most {max} DNS servers.",
+      "bridge_dns_invalid": "Not a DNS-over-HTTPS URL or a DNS server address: {problem}"
     },
     "abort": {
       "no_bridge": "This rusthinq has no LG bridge.",
@@ -144,6 +166,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "activity": {
+        "name": "Activity"
+      },
       "add_garment": {
         "name": "Add garment"
       },
@@ -218,6 +243,12 @@
       },
       "average_power_last_15_min": {
         "name": "Average power, last 15 min"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level"
       },
       "bottom_compartment_mode": {
         "name": "Bottom compartment mode"
@@ -545,6 +576,9 @@
       },
       "one_touch_deodorize": {
         "name": "One-touch deodorize"
+      },
+      "operation_state": {
+        "name": "Operation state"
       },
       "oven_state": {
         "name": "Oven state"
@@ -884,6 +918,9 @@
       }
     },
     "button": {
+      "activity": {
+        "name": "Activity"
+      },
       "add_garment": {
         "name": "Add garment"
       },
@@ -958,6 +995,12 @@
       },
       "average_power_last_15_min": {
         "name": "Average power, last 15 min"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level"
       },
       "bottom_compartment_mode": {
         "name": "Bottom compartment mode"
@@ -1285,6 +1328,9 @@
       },
       "one_touch_deodorize": {
         "name": "One-touch deodorize"
+      },
+      "operation_state": {
+        "name": "Operation state"
       },
       "oven_state": {
         "name": "Oven state"
@@ -1637,6 +1683,9 @@
       }
     },
     "event": {
+      "activity": {
+        "name": "Activity"
+      },
       "add_garment": {
         "name": "Add garment"
       },
@@ -1711,6 +1760,12 @@
       },
       "average_power_last_15_min": {
         "name": "Average power, last 15 min"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level"
       },
       "bottom_compartment_mode": {
         "name": "Bottom compartment mode"
@@ -2070,6 +2125,9 @@
       "one_touch_deodorize": {
         "name": "One-touch deodorize"
       },
+      "operation_state": {
+        "name": "Operation state"
+      },
       "oven_state": {
         "name": "Oven state"
       },
@@ -2413,6 +2471,9 @@
       }
     },
     "image": {
+      "activity": {
+        "name": "Activity"
+      },
       "add_garment": {
         "name": "Add garment"
       },
@@ -2487,6 +2548,12 @@
       },
       "average_power_last_15_min": {
         "name": "Average power, last 15 min"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level"
       },
       "bottom_compartment_mode": {
         "name": "Bottom compartment mode"
@@ -2814,6 +2881,9 @@
       },
       "one_touch_deodorize": {
         "name": "One-touch deodorize"
+      },
+      "operation_state": {
+        "name": "Operation state"
       },
       "oven_state": {
         "name": "Oven state"
@@ -3144,6 +3214,9 @@
       }
     },
     "number": {
+      "activity": {
+        "name": "Activity"
+      },
       "add_garment": {
         "name": "Add garment"
       },
@@ -3218,6 +3291,12 @@
       },
       "average_power_last_15_min": {
         "name": "Average power, last 15 min"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level"
       },
       "bottom_compartment_mode": {
         "name": "Bottom compartment mode"
@@ -3545,6 +3624,9 @@
       },
       "one_touch_deodorize": {
         "name": "One-touch deodorize"
+      },
+      "operation_state": {
+        "name": "Operation state"
       },
       "oven_state": {
         "name": "Oven state"
@@ -3875,6 +3957,17 @@
       }
     },
     "select": {
+      "activity": {
+        "name": "Activity",
+        "state": {
+          "cleaning": "Cleaning",
+          "docked": "Docked",
+          "error": "Error",
+          "idle": "Idle",
+          "paused": "Paused",
+          "returning": "Returning"
+        }
+      },
       "add_garment": {
         "name": "Add garment"
       },
@@ -3994,6 +4087,18 @@
       },
       "average_power_last_15_min": {
         "name": "Average power, last 15 min"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level",
+        "state": {
+          "critical": "Critical",
+          "high": "High",
+          "low": "Low",
+          "medium": "Medium"
+        }
       },
       "bottom_compartment_mode": {
         "name": "Bottom compartment mode",
@@ -4888,6 +4993,15 @@
       },
       "one_touch_deodorize": {
         "name": "One-touch deodorize"
+      },
+      "operation_state": {
+        "name": "Operation state",
+        "state": {
+          "error": "Error",
+          "paused": "Paused",
+          "running": "Running",
+          "stopped": "Stopped"
+        }
       },
       "oven_state": {
         "name": "Oven state"
@@ -5813,6 +5927,17 @@
       }
     },
     "sensor": {
+      "activity": {
+        "name": "Activity",
+        "state": {
+          "cleaning": "Cleaning",
+          "docked": "Docked",
+          "error": "Error",
+          "idle": "Idle",
+          "paused": "Paused",
+          "returning": "Returning"
+        }
+      },
       "add_garment": {
         "name": "Add garment"
       },
@@ -5932,6 +6057,18 @@
       },
       "average_power_last_15_min": {
         "name": "Average power, last 15 min"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level",
+        "state": {
+          "critical": "Critical",
+          "high": "High",
+          "low": "Low",
+          "medium": "Medium"
+        }
       },
       "bottom_compartment_mode": {
         "name": "Bottom compartment mode",
@@ -6826,6 +6963,15 @@
       },
       "one_touch_deodorize": {
         "name": "One-touch deodorize"
+      },
+      "operation_state": {
+        "name": "Operation state",
+        "state": {
+          "error": "Error",
+          "paused": "Paused",
+          "running": "Running",
+          "stopped": "Stopped"
+        }
       },
       "oven_state": {
         "name": "Oven state"
@@ -7763,6 +7909,9 @@
       }
     },
     "switch": {
+      "activity": {
+        "name": "Activity"
+      },
       "add_garment": {
         "name": "Add garment"
       },
@@ -7837,6 +7986,12 @@
       },
       "average_power_last_15_min": {
         "name": "Average power, last 15 min"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level"
       },
       "bottom_compartment_mode": {
         "name": "Bottom compartment mode"
@@ -8164,6 +8319,9 @@
       },
       "one_touch_deodorize": {
         "name": "One-touch deodorize"
+      },
+      "operation_state": {
+        "name": "Operation state"
       },
       "oven_state": {
         "name": "Oven state"
@@ -8497,6 +8655,9 @@
       }
     },
     "text": {
+      "activity": {
+        "name": "Activity"
+      },
       "add_garment": {
         "name": "Add garment"
       },
@@ -8571,6 +8732,12 @@
       },
       "average_power_last_15_min": {
         "name": "Average power, last 15 min"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level"
       },
       "bottom_compartment_mode": {
         "name": "Bottom compartment mode"
@@ -8898,6 +9065,9 @@
       },
       "one_touch_deodorize": {
         "name": "One-touch deodorize"
+      },
+      "operation_state": {
+        "name": "Operation state"
       },
       "oven_state": {
         "name": "Oven state"
@@ -9228,6 +9398,9 @@
       }
     },
     "time": {
+      "activity": {
+        "name": "Activity"
+      },
       "add_garment": {
         "name": "Add garment"
       },
@@ -9302,6 +9475,12 @@
       },
       "average_power_last_15_min": {
         "name": "Average power, last 15 min"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level"
       },
       "bottom_compartment_mode": {
         "name": "Bottom compartment mode"
@@ -9629,6 +9808,9 @@
       },
       "one_touch_deodorize": {
         "name": "One-touch deodorize"
+      },
+      "operation_state": {
+        "name": "Operation state"
       },
       "oven_state": {
         "name": "Oven state"
