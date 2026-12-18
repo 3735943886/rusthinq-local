@@ -138,6 +138,14 @@ Settings → Devices & services → rusthinq → **Configure** signs rusthinq in
 after it, copy the address the browser ends on (`…/login/iabClose…`) back into the dialog. With an account, devices
 take the names they have in the LG ThinQ app, and each device's LG bridge keeps the ThinQ app working.
 
+Signing in and the bridges look up LG's servers through DNS-over-HTTPS at `1.1.1.1` and `8.8.8.8`, which gets past a
+local DNS override that points LG's names at rusthinq. If your network blocks those, **Configure** → **Settings** →
+*Advanced: LG bridge DNS* takes other servers, tried in order: DNS-over-HTTPS URLs (`https://…`) or plain DNS servers
+(`IP` or `IP:port`). *Use the system resolver* looks names up as Home Assistant does; choose it only if this host's
+resolver does not redirect LG's names to rusthinq, or the bridge connects back to rusthinq. A plain DNS server that
+the router redirects to its own resolver has the same problem, so a DNS-over-HTTPS URL is the safer choice. Saving
+restarts rusthinq.
+
 ## What appears
 
 - **Each appliance**: the entities its driver describes (climate, sensors, switches…), plus
@@ -207,6 +215,8 @@ for everyone.
   the appliance really reconnected. The daemon log (in *Download diagnostics*) names the server an appliance asked for
   when rusthinq refused or relayed its connection.
 - If Home Assistant was killed, a daemon it left running is stopped on the next start.
+- *Sign in to LG* fails with `cloud account: Remote(Network)` and the daemon log repeats `LG API request failed
+  step="gateway"`: the bridge's DNS servers cannot be reached. Set others under [LG account](#lg-account).
 - An *LG bridge* that keeps failing with `early eof` while the appliance is paired: in one report
   ([#17](https://github.com/3735943886/rusthinq-local/issues/17)) this followed setting the appliance up again in the
   LG ThinQ app, and *Unpair from LG* followed by *Pair with LG* brought the bridge back. Unpair removes the appliance
