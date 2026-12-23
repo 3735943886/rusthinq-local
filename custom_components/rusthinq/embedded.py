@@ -8,7 +8,7 @@ binaries copied out of the `rusthinq` wheel, a manifest requirement) and `rusthi
 random credentials.
 
 rusthinq 0.2.2-rc4 behavior this relies on: a port in use makes it exit 1 at once with an `AddrInUse` error that names
-no address (hence the port check before starting); `/api/health` answers within tens of milliseconds; SIGTERM shuts it
+no address (hence the port check before starting, which waits for ports that only connections hold); `/api/health` answers within tens of milliseconds; SIGTERM shuts it
 down cleanly; logs go to stderr as ` LEVEL target: message`.
 """
 
@@ -54,6 +54,11 @@ READY_TIMEOUT = 15
 STOP_TIMEOUT = 5
 RESTART_BACKOFF = (5, 15, 30, 60)
 HEALTHY_AFTER = 600
+PORT_WAIT = 70
+"""Seconds to wait for listener ports that only connections hold: an outgoing connection of any process can get one of
+them as its ephemeral local port (46030 and 47878 lie in Linux's default 32768-60999), and after it closes the port
+stays unbindable in TIME_WAIT for 60 s."""
+PORT_POLL = 1
 """Seconds of uptime after which a crash restarts at the shortest backoff again."""
 LOG_LINES = 100
 _LEVELS = {"ERROR": logging.ERROR, "WARN": logging.WARNING, "INFO": logging.INFO, "DEBUG": logging.DEBUG,
@@ -237,7 +242,13 @@ def _same(a: Path, b: Path) -> bool:
 
 def busy_ports(ports: dict[str, int]) -> list[str]:
     """The listeners (`name: port`) whose port cannot be bound on all interfaces right now, with the reason."""
+    return check_ports(ports)[0]
+
+
+def check_ports(ports: dict[str, int]) -> tuple[list[str], bool]:
+    """`busy_ports`'s problems, and whether each is a port only connections hold (see `PORT_WAIT`), which frees itself."""
     problems = []
+    transient = True
     for name, port in ports.items():
         if not port:
             continue
@@ -246,13 +257,37 @@ def busy_ports(ports: dict[str, int]) -> list[str]:
             try:
                 probe.bind(("0.0.0.0", port))
             except OSError as err:
+                if err.errno == errno.EADDRINUSE and connections_only(port):
+                    problems.append(f"port {port} ({name}) is held by a connection for now, not by a listener")
+                    continue
+                transient = False
                 if err.errno == errno.EADDRINUSE:
                     problems.append(f"port {port} ({name}) is already in use")
                 elif err.errno == errno.EACCES:
                     problems.append(f"port {port} ({name}) needs root or CAP_NET_BIND_SERVICE")
                 else:
                     problems.append(f"port {port} ({name}): {err.strerror}")
-    return problems
+    return problems, transient
+
+
+_LISTEN, _CLOSE = "0A", "07"
+"""`/proc/net/tcp` states that hold a port for good: listening, and bound without a connection."""
+
+
+def connections_only(port: int) -> bool:
+    """Whether the TCP sockets on local `port` are all connections (established, closing or in TIME_WAIT): no listener
+    and none bound without a connection. False when that cannot be read."""
+    states = []
+    for table in ("/proc/net/tcp", "/proc/net/tcp6"):
+        try:
+            lines = Path(table).read_text().splitlines()[1:]
+        except OSError:
+            continue
+        for line in lines:
+            fields = line.split()
+            if len(fields) > 3 and int(fields[1].rsplit(":", 1)[1], 16) == port:
+                states.append(fields[3])
+    return bool(states) and not {_LISTEN, _CLOSE} & set(states)
 
 
 def free_local_port() -> int:
@@ -355,6 +390,7 @@ class EmbeddedDaemon:
             package_bin = None
             _LOGGER.warning("the rusthinq package is unusable (%s); using the binaries copied last time", err)
         await self._hass.async_add_executor_job(self._prepare_files, package_bin)
+        await self._await_ports()
         self.version = await self._binary_version()
         await self._hass.async_add_executor_job(self._note_version)
         await self._install_scripts()
@@ -375,8 +411,6 @@ class EmbeddedDaemon:
             raise DaemonError("no rusthinq binary: the rusthinq package is unusable and none was copied before")
         ensure_ca(self._dir)
         stop_orphan(self.pidfile, self.config_path)
-        if problems := busy_ports(self._ports):
-            raise PortsUnavailable(problems)
 
     def _note_version(self) -> None:
         """Warn when the binary is older than the one that last ran on this data: rusthinq does not promise that its
@@ -488,7 +522,7 @@ class EmbeddedDaemon:
             if self._stopping:
                 return
             try:
-                await self._hass.async_add_executor_job(self._check_ports)
+                await self._await_ports()
                 problem = await self._spawn_until_ready()
             except PortsUnavailable as err:
                 ports_issue(self._hass, err.problems)
@@ -498,9 +532,24 @@ class EmbeddedDaemon:
             else:
                 ports_issue(self._hass, None)
 
-    def _check_ports(self) -> None:
-        if problems := busy_ports(self._ports):
-            raise PortsUnavailable(problems)
+    async def _await_ports(self) -> None:
+        """Return once every listener port can be bound. Ports only connections hold are waited for, up to `PORT_WAIT`;
+        any other problem, or one still there then, raises `PortsUnavailable`."""
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + PORT_WAIT
+        waiting = False
+        while True:
+            problems, transient = await self._hass.async_add_executor_job(check_ports, self._ports)
+            if not problems:
+                if waiting:
+                    _LOGGER.info("the listener ports are free")
+                return
+            if not transient or self._stopping or loop.time() >= deadline:
+                raise PortsUnavailable(problems)
+            if not waiting:
+                _LOGGER.info("waiting up to %s s: %s", PORT_WAIT, "; ".join(problems))
+                waiting = True
+            await asyncio.sleep(PORT_POLL)
 
     async def _terminate(self) -> None:
         proc = self._proc
