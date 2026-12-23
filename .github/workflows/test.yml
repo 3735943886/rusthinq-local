@@ -37,5 +37,16 @@ jobs:
           grep -v '^pytest-homeassistant-custom-component' requirements-test.txt > requirements-base.txt
           printf '%s\n' ${{ matrix.requirements }} >> requirements-base.txt
           mv requirements-base.txt requirements-test.txt
-      - run: pip install -r requirements-test.txt
+      # Home Assistant pins its dependencies in package_constraints.txt, which its wheel metadata does not carry:
+      # without it pip takes the newest release of each, which Home Assistant and its test harness never ran with.
+      - name: Take the Home Assistant constraints
+        run: |
+          phcc=$(sed -n 's/^pytest-homeassistant-custom-component==//p' requirements-test.txt)
+          ha=$(curl -sfL "https://pypi.org/pypi/pytest-homeassistant-custom-component/$phcc/json" \
+            | jq -r '.info.requires_dist[] | select(startswith("homeassistant==")) | ltrimstr("homeassistant==")')
+          test -n "$ha"
+          echo "Home Assistant $ha"
+          curl -sfL -o constraints.txt \
+            "https://raw.githubusercontent.com/home-assistant/core/$ha/homeassistant/package_constraints.txt"
+      - run: pip install -r requirements-test.txt -c constraints.txt
       - run: python -m pytest
