@@ -4,6 +4,9 @@
   "codeowners": [
     "@3735943886"
   ],
+  "after_dependencies": [
+    "mqtt"
+  ],
   "config_flow": true,
   "dependencies": [
     "file_upload",

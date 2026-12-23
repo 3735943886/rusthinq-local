@@ -134,6 +134,12 @@
       "settings": {
         "title": "Settings",
         "description": "Saving a change restarts rusthinq.",
+        "data": {
+          "publish_mqtt": "Publish to MQTT"
+        },
+        "data_description": {
+          "publish_mqtt": "Publishes the appliances to the broker of Home Assistant's MQTT integration, for other systems that read IL devices, such as Homey's IL Device app (topic prefix: {prefix}). Anyone who can sign in to that broker can then control the appliances."
+        },
         "sections": {
           "advanced": {
             "name": "Advanced: LG bridge DNS",
@@ -155,13 +161,15 @@
       "reset_required": "Select the confirmation box to reset rusthinq.",
       "bridge_dns_empty": "Enter at least one DNS server, or select the system resolver.",
       "bridge_dns_too_many": "Enter at most {max} DNS servers.",
-      "bridge_dns_invalid": "Not a DNS-over-HTTPS URL or a DNS server address: {problem}"
+      "bridge_dns_invalid": "Not a DNS-over-HTTPS URL or a DNS server address: {problem}",
+      "mqtt_missing": "Set up the MQTT integration first."
     },
     "abort": {
       "no_bridge": "This rusthinq has no LG bridge.",
       "cloud_failed": "rusthinq could not do that: {problem}",
       "reset_failed": "rusthinq could not be restarted after reset.",
-      "backup": "[Open the backup page]({page}) to download a portable backup of rusthinq: the CA, the device records and the LG account. Only administrators can open it."
+      "backup": "[Open the backup page]({page}) to download a portable backup of rusthinq: the CA, the device records and the LG account. Only administrators can open it.",
+      "reload_failed": "rusthinq could not be stopped; nothing was changed."
     }
   },
   "entity": {

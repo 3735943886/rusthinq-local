@@ -57,6 +57,7 @@ from .const import (
     CONF_MODE,
     CONF_MQTT_PORT,
     CONF_PREFIX,
+    CONF_PUBLISH_MQTT,
     CONF_SETTINGS,
     CONF_THINQ1_HTTPS_PORT,
     CONF_THINQ1_PORT,
@@ -66,6 +67,7 @@ from .const import (
     PLATFORMS,
 )
 from .embedded import DaemonError, EmbeddedDaemon, PortsUnavailable, ports_issue
+from .publish import MqttPublisher, async_clear
 from .retained import RetainedStore
 from .status import DeviceStatus
 
@@ -79,6 +81,7 @@ class RusthinqData:
     client: ManagementClient
     daemon: EmbeddedDaemon
     status: DeviceStatus
+    publisher: MqttPublisher | None
 
 
 type RusthinqConfigEntry = ConfigEntry[RusthinqData]
@@ -171,7 +174,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: RusthinqConfigEntry) -> 
     entry.async_on_unload(await retained.start(client))
     status = DeviceStatus(hass, entry, client)
     entry.async_on_unload(status.start())
-    entry.runtime_data = RusthinqData(hub, client, daemon, status)
+    publisher = None
+    if entry.options.get(CONF_PUBLISH_MQTT):
+        publisher = MqttPublisher(hass, entry.entry_id, transport, prefix)
+    entry.runtime_data = RusthinqData(hub, client, daemon, status, publisher)
     try:
         # Before the platforms: the hub and `DeviceStatus` hold their entities until each platform is registered.
         await hub.async_start()
@@ -181,6 +187,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: RusthinqConfigEntry) -> 
         await hub.async_stop()
         await daemon.async_stop()
         raise ConfigEntryNotReady(f"could not start: {err}") from err
+    if publisher is not None:
+        await publisher.start()
     # Last, as Home Assistant expects, so a failure above never leaves platforms set up.
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
@@ -189,6 +197,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: RusthinqConfigEntry) -> 
 async def async_unload_entry(hass: HomeAssistant, entry: RusthinqConfigEntry) -> bool:
     data = entry.runtime_data
     await data.client.stop()
+    if data.publisher is not None:
+        await data.publisher.async_stop()
     unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unloaded:
         await data.hub.async_stop()
@@ -224,4 +234,5 @@ async def async_remove_config_entry_device(
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: RusthinqConfigEntry) -> None:
+    await async_clear(hass, entry.entry_id, forget=True)
     await RetainedStore.async_remove(hass, entry.entry_id)

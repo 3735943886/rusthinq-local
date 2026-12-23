@@ -146,6 +146,29 @@ resolver does not redirect LG's names to rusthinq, or the bridge connects back t
 the router redirects to its own resolver has the same problem, so a DNS-over-HTTPS URL is the safer choice. Saving
 restarts rusthinq.
 
+## Publishing to MQTT
+
+Other systems that read [ildevice](https://github.com/3735943886/ildevice) devices, such as Homey's
+[IL Device](https://homey.app/app/dev.ildevice.mqtt/) app, can use the appliances over MQTT. It is off by default. The other system has to find devices on
+`<prefix>/<id>/descriptor`, as rusthinq publishes them, and not only on `<prefix>/<id>`; the IL Device app does.
+
+1. Set up Home Assistant's MQTT integration, if it is not.
+2. Turn on **Configure** → **Settings** → *Publish to MQTT*. The appliances are published to that integration's broker.
+   Its address, port, account and TLS are those of the MQTT integration; rusthinq has no settings of its own for them.
+3. Point the other system at the same broker, with the topic prefix shown next to the option: `rusthinq`, unless you
+   moved from an installation that used another.
+
+- An appliance carries the name you gave it in Home Assistant, else its name in the LG ThinQ app.
+- **Anyone who can sign in to that broker can control the appliances.** Restrict `<prefix>/#` with the broker's
+  access rules if others use it.
+- Turning it off, or removing the integration, clears the published topics, and the other system loses the devices.
+  MQTT has to be connected then. After turning it off, what could not be cleared is cleared the next time it is on;
+  after removing the integration, delete it with an MQTT client (the log names the topics).
+- If Home Assistant crashes or loses its network, the other system keeps showing the last values.
+- Two rusthinq installations need separate brokers, or separate prefixes.
+- Do not add the same broker and prefix to ildevice-homeassistant in this Home Assistant: every appliance would appear
+  twice.
+
 ## What appears
 
 - **Each appliance**: the entities its driver describes (climate, sensors, switches…), plus

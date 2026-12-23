@@ -10,7 +10,8 @@ There is one embedded entry per Home Assistant. Its ports are checked here, befo
 
 The options flow signs the daemon in to LG and out again, as the rusthinq dashboard does: rusthinq returns LG's sign-in
 address, the user signs in in a browser and pastes the address it ends on (`login/iabClose`). It also points to the
-backup page (`panel.py`), and sets the DNS servers the LG bridge resolves LG's names through (`bridge_dns`).
+backup page (`panel.py`), and sets the DNS servers the LG bridge resolves LG's names through (`bridge_dns`) and
+whether the appliances are published to MQTT (`publish.py`).
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from urllib.parse import urlsplit
 import aiohttp
 import voluptuous as vol
 from homeassistant.components.file_upload import process_uploaded_file
+from homeassistant.components.mqtt import mqtt_config_entry_enabled
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import callback
@@ -44,6 +46,7 @@ from .const import (
     CONF_MODE,
     CONF_MQTT_PORT,
     CONF_PREFIX,
+    CONF_PUBLISH_MQTT,
     CONF_SETTINGS,
     CONF_URL,
     DEFAULT_PORTS,
@@ -54,6 +57,7 @@ from .const import (
 )
 from .embedded import DEFAULT_SETTINGS, busy_ports, data_dir, reset_data
 from .panel import PANEL_PATH
+from .publish import async_clear
 from .retained import RetainedStore
 
 PORT = vol.All(vol.Coerce(int), vol.Range(min=1, max=65535))
@@ -295,8 +299,9 @@ def dns_server_ok(entry: str) -> bool:
     return True
 
 
-def _settings_schema(servers: list[str], system: bool) -> vol.Schema:
+def _settings_schema(servers: list[str], system: bool, publish: bool) -> vol.Schema:
     return vol.Schema({
+        vol.Required(CONF_PUBLISH_MQTT, default=publish): bool,
         vol.Required(SECTION_ADVANCED): section(
             vol.Schema({
                 vol.Required(CONF_SYSTEM_RESOLVER, default=system): bool,
@@ -341,17 +346,21 @@ class LgAccountFlow(OptionsFlow):
         )
 
     async def async_step_settings(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """The bridge's DNS servers: the default DoH servers, others the network allows, or the system resolver (an
-        empty `bridge_dns`, as rusthinq reads it). A list equal to the default is not stored, so the entry follows the
+        """Whether the appliances are published to MQTT, and the bridge's DNS servers.
+
+        The DNS servers are the default DoH servers, others the network allows, or the system resolver (an empty
+        `bridge_dns`, as rusthinq reads it). A list equal to the default is not stored, so the entry follows the
         default. Saving a change reloads the entry, which rewrites `config.toml` and restarts the daemon."""
         entry = self.config_entry
         settings = dict(entry.data.get(CONF_SETTINGS) or {})
         current = settings.get(CONF_BRIDGE_DNS, DEFAULT_SETTINGS[CONF_BRIDGE_DNS])
         errors: dict[str, str] = {}
-        placeholders = {"problem": "", "max": str(MAX_DNS_SERVERS)}
+        placeholders = {"problem": "", "max": str(MAX_DNS_SERVERS), "prefix": entry.data[CONF_PREFIX]}
         servers = list(current) or list(DEFAULT_SETTINGS[CONF_BRIDGE_DNS])
         system = not current
+        publish = published = bool(entry.options.get(CONF_PUBLISH_MQTT))
         if user_input is not None:
+            publish = user_input[CONF_PUBLISH_MQTT]
             advanced = user_input.get(SECTION_ADVANCED) or {}
             system = bool(advanced.get(CONF_SYSTEM_RESOLVER, False))
             servers = [server.strip() for server in advanced.get(CONF_BRIDGE_DNS) or () if server.strip()]
@@ -366,18 +375,26 @@ class LgAccountFlow(OptionsFlow):
                 placeholders["problem"] = ", ".join(bad)
             else:
                 chosen = servers
+            if not errors and publish and not published and not mqtt_config_entry_enabled(self.hass):
+                errors[CONF_PUBLISH_MQTT] = "mqtt_missing"
             if not errors:
-                if chosen != current:
+                if published and not publish:
+                    if not await self.hass.config_entries.async_unload(entry.entry_id):
+                        return self.async_abort(reason="reload_failed")
+                    await async_clear(self.hass, entry.entry_id)
+                if chosen != current or publish != published:
                     if chosen == DEFAULT_SETTINGS[CONF_BRIDGE_DNS]:
                         settings.pop(CONF_BRIDGE_DNS, None)
                     else:
                         settings[CONF_BRIDGE_DNS] = chosen
-                    self.hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_SETTINGS: settings})
+                    data = {**entry.data, CONF_SETTINGS: settings} if chosen != current else entry.data
+                    options = {**entry.options, CONF_PUBLISH_MQTT: publish}
+                    self.hass.config_entries.async_update_entry(entry, data=data, options=options)
                     self.hass.config_entries.async_schedule_reload(entry.entry_id)
                 return self._done()
             servers = servers or list(DEFAULT_SETTINGS[CONF_BRIDGE_DNS])
         return self.async_show_form(
-            step_id=STEP_SETTINGS, data_schema=_settings_schema(servers, system), errors=errors,
+            step_id=STEP_SETTINGS, data_schema=_settings_schema(servers, system, publish), errors=errors,
             description_placeholders=placeholders,
         )
 
@@ -395,6 +412,7 @@ class LgAccountFlow(OptionsFlow):
             entry = self.config_entry
             if not await self.hass.config_entries.async_unload(entry.entry_id):
                 return self.async_abort(reason="reset_failed")
+            await async_clear(self.hass, entry.entry_id)
             await self.hass.async_add_executor_job(reset_data, data_dir(self.hass))
             await RetainedStore.async_remove(self.hass, entry.entry_id)
             self.hass.config_entries.async_update_entry(
