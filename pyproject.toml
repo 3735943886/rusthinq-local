@@ -8,8 +8,8 @@ dependencies = []
 # Pinned like ildevice-homeassistant's, so both test against the same Home Assistant.
 test = [
     "pytest-homeassistant-custom-component==0.13.366",
-    "rusthinq==0.2.11",  # the embedded tests run the real daemon; keep equal to manifest.json
-    "ildevice-homeassistant==0.2.8",  # the ildevice hub; keep at the lower bound of the manifest's requirement
+    "rusthinq==0.2.12rc2",  # the embedded tests run the real daemon; keep equal to manifest.json
+    "ildevice-homeassistant==0.2.9rc2",  # the ildevice hub; keep at the lower bound of the manifest's requirement
 ]
 
 [tool.pytest.ini_options]
