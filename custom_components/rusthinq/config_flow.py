@@ -17,6 +17,7 @@ whether the appliances are published to MQTT (`publish.py`).
 from __future__ import annotations
 
 import ipaddress
+import logging
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -68,6 +69,8 @@ STEP_UPLOAD = "migrate_upload"
 STEP_CONFIRM = "migrate_confirm"
 CONF_OVERWRITE = "overwrite_existing"
 PROBE_TIMEOUT = aiohttp.ClientTimeout(total=3)
+
+_LOGGER = logging.getLogger(__name__)
 
 
 def management_headers(data) -> dict[str, str]:
@@ -381,7 +384,10 @@ class LgAccountFlow(OptionsFlow):
                 if published and not publish:
                     if not await self.hass.config_entries.async_unload(entry.entry_id):
                         return self.async_abort(reason="reload_failed")
-                    await async_clear(self.hass, entry.entry_id)
+                    try:
+                        await async_clear(self.hass, entry.entry_id)
+                    except Exception:  # what is left stays stored; the entry must be loaded again regardless
+                        _LOGGER.exception("could not clear the retained topics from the MQTT broker")
                 if chosen != current or publish != published:
                     if chosen == DEFAULT_SETTINGS[CONF_BRIDGE_DNS]:
                         settings.pop(CONF_BRIDGE_DNS, None)

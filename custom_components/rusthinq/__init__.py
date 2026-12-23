@@ -182,13 +182,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: RusthinqConfigEntry) -> 
         # Before the platforms: the hub and `DeviceStatus` hold their entities until each platform is registered.
         await hub.async_start()
         await client.start()
+        if publisher is not None:
+            await publisher.start()
     except Exception as err:
+        if publisher is not None:
+            await publisher.async_stop()
         await client.stop()
         await hub.async_stop()
         await daemon.async_stop()
         raise ConfigEntryNotReady(f"could not start: {err}") from err
-    if publisher is not None:
-        await publisher.start()
     # Last, as Home Assistant expects, so a failure above never leaves platforms set up.
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True

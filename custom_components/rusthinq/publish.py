@@ -131,13 +131,13 @@ class MqttPublisher:
         if not mqtt.mqtt_config_entry_enabled(hass):
             _LOGGER.warning("the MQTT integration is not available; the appliances are not published to MQTT")
         self._topics = await self._store.async_load() or {}
-        self._unsubscribe = [
-            mqtt.async_subscribe_connection_status(hass, self._on_connection),
-            hass.bus.async_listen(dr.EVENT_DEVICE_REGISTRY_UPDATED, self._on_device_updated),
-            # Before Home Assistant's stop event, on which `mqtt` disconnects.
-            hass.async_add_shutdown_job(HassJob(self._shut_down, f"{DOMAIN} mqtt publisher stop")),
-            await self._transport.subscribe(f"{self._prefix}/#", self._on_publication),
-        ]
+        # One by one, so that `async_stop` undoes a start that fails halfway.
+        self._unsubscribe.append(mqtt.async_subscribe_connection_status(hass, self._on_connection))
+        self._unsubscribe.append(hass.bus.async_listen(dr.EVENT_DEVICE_REGISTRY_UPDATED, self._on_device_updated))
+        # Before Home Assistant's stop event, on which `mqtt` disconnects.
+        self._unsubscribe.append(
+            hass.async_add_shutdown_job(HassJob(self._shut_down, f"{DOMAIN} mqtt publisher stop")))
+        self._unsubscribe.append(await self._transport.subscribe(f"{self._prefix}/#", self._on_publication))
         if not self._connected and _connected(hass):
             self._on_connection(True)
 
@@ -259,7 +259,10 @@ class MqttPublisher:
             self._taking_commands = False  # again on the next connection
             _LOGGER.warning("could not subscribe to the commands on MQTT: %s", err)
         else:
-            self._unsubscribe.append(unsubscribe)
+            if self._unsubscribe:
+                self._unsubscribe.append(unsubscribe)
+            else:  # stopped while subscribing
+                unsubscribe()
 
     async def _on_command(self, msg: Message) -> None:
         # A retained command would be carried out again at every start (il-mqtt.md M-9). Once stopped, none is taken: a

@@ -440,3 +440,62 @@ async def test_turning_the_option_off_without_mqtt_says_so(hass, air_conditioner
     await eventually(hass, lambda: entry.state.value == "loaded" and entry.runtime_data.publisher is None)
     assert "could not be cleared" in caplog.text
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_a_publisher_that_cannot_start_stops_the_daemon(hass, air_conditioner, broker, monkeypatch):
+    import conftest
+
+    stopped = []
+
+    async def stop(self):
+        stopped.append(self)
+
+    async def fail(self):
+        raise HomeAssistantError("the store cannot be read")
+
+    monkeypatch.setattr(conftest.StubDaemon, "async_stop", stop)
+    monkeypatch.setattr(publish.MqttPublisher, "start", fail)
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=MODE_EMBEDDED, data=EMBEDDED, options={"publish_mqtt": True})
+    entry.add_to_hass(hass)
+    assert not await hass.config_entries.async_setup(entry.entry_id)
+    assert entry.state.value == "setup_retry"
+    assert stopped
+
+
+async def test_a_stop_while_subscribing_to_the_commands_leaves_no_subscription(hass, air_conditioner, broker,
+                                                                               monkeypatch):
+    gate = asyncio.Event()
+    subscribing = asyncio.Event()
+
+    async def subscribe(hass, topic, handler, qos=0, encoding="utf-8"):
+        subscribing.set()
+        await gate.wait()
+        return await broker.subscribe(topic, handler, qos)
+
+    monkeypatch.setattr(mqtt, "async_subscribe", subscribe)
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=MODE_EMBEDDED, data=EMBEDDED, options={"publish_mqtt": True})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    # Not `eventually`: waiting for Home Assistant's tasks would wait for the subscription held below.
+    async with asyncio.timeout(5):
+        await subscribing.wait()
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    gate.set()
+    await hass.async_block_till_done()
+    assert not [t for t, _ in broker._subs if t == "rusthinq/+/+/set"]
+
+
+async def test_turning_the_option_off_loads_the_entry_again_whatever_the_clear_raises(hass, air_conditioner, broker,
+                                                                                    monkeypatch, caplog):
+    entry = await setup(hass)
+    await eventually(hass, lambda: broker.value(DESCRIPTOR))
+
+    async def clear(hass, entry_id, *, forget=False):
+        raise ValueError("unexpected")
+
+    monkeypatch.setattr(config_flow, "async_clear", clear)
+    assert (await save(hass, entry, False))["type"] == "create_entry"
+    await eventually(hass, lambda: entry.state.value == "loaded" and entry.runtime_data.publisher is None)
+    assert entry.options == {"publish_mqtt": False}
+    assert "could not clear the retained topics" in caplog.text
+    assert await hass.config_entries.async_unload(entry.entry_id)
