@@ -55,7 +55,7 @@ def test_entity_translations_are_ildevices_plus_our_own():
     """Entity names come from ildevice-translations through the pinned ildevice-homeassistant; only the status_*
     entities are this integration's. Fix a name in ildevice-translations, then run `python tools/sync_translations.py`."""
     result = subprocess.run([sys.executable, str(Path(__file__).parent.parent / "tools" / "sync_translations.py"),
-                             "--check"], capture_output=True, text=True)
+                             "--check"], capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stdout + result.stderr
 
 
