@@ -5,6 +5,7 @@ import asyncio
 import os
 import signal
 import socket
+import struct
 import subprocess
 from pathlib import Path
 
@@ -115,6 +116,75 @@ async def test_a_port_in_use_is_named_retried_and_raised_in_repairs(hass, config
     assert entry.state is ConfigEntryState.LOADED
     assert ir.async_get(hass).async_get_issue(DOMAIN, "ports_unavailable") is None
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+class Connection:
+    """An outgoing connection, as any process opens, whose ephemeral local port a listener is then asked to use."""
+
+    def __init__(self) -> None:
+        self.server = socket.create_server(("127.0.0.1", 0))
+        self.client = socket.create_connection(self.server.getsockname())
+        self.accepted, _ = self.server.accept()
+        self.port = self.client.getsockname()[1]
+
+    def close(self) -> None:
+        # a reset leaves no TIME_WAIT behind, so the port is free at once
+        self.client.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+        for sock in (self.client, self.accepted, self.server):
+            sock.close()
+
+
+def test_a_port_only_a_connection_holds_is_told_apart_from_a_listener():
+    connection = Connection()
+    try:
+        assert embedded.check_ports({"thinq1_https": connection.port}) == (
+            [f"port {connection.port} (thinq1_https) is held by a connection for now, not by a listener"], True)
+        listener = connection.server.getsockname()[1]
+        assert embedded.check_ports({"thinq1_https": connection.port, "https": listener}) == (
+            [f"port {connection.port} (thinq1_https) is held by a connection for now, not by a listener",
+             f"port {listener} (https) is already in use"], False)
+    finally:
+        connection.close()
+    assert embedded.check_ports({"thinq1_https": connection.port}) == ([], True)
+
+
+async def test_a_port_a_connection_holds_is_waited_for_without_repairs(hass, config_dir, caplog):
+    from homeassistant.helpers import issue_registry as ir
+
+    connection = Connection()
+    try:
+        entry = MockConfigEntry(domain=DOMAIN, unique_id=MODE_EMBEDDED,
+                                data={CONF_MODE: MODE_EMBEDDED, CONF_PREFIX: "rusthinq", **EPHEMERAL,
+                                      CONF_THINQ1_HTTPS_PORT: connection.port})
+        entry.add_to_hass(hass)
+        setting_up = hass.async_create_task(hass.config_entries.async_setup(entry.entry_id))
+        async with asyncio.timeout(10):  # not `eventually`: `async_block_till_done` would wait for the setup
+            while "held by a connection for now" not in caplog.text:
+                await asyncio.sleep(0.05)
+        assert not setting_up.done()
+        assert ir.async_get(hass).async_get_issue(DOMAIN, "ports_unavailable") is None
+    finally:
+        connection.close()
+    assert await setting_up
+    assert entry.state is ConfigEntryState.LOADED
+    assert ir.async_get(hass).async_get_issue(DOMAIN, "ports_unavailable") is None
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_a_connection_that_keeps_a_port_is_raised_in_repairs(hass, config_dir, monkeypatch):
+    from homeassistant.helpers import issue_registry as ir
+
+    monkeypatch.setattr(embedded, "PORT_WAIT", 0.3)
+    connection = Connection()
+    try:
+        entry = await setup(hass, **{CONF_THINQ1_HTTPS_PORT: connection.port})
+        problem = f"port {connection.port} (thinq1_https) is held by a connection for now, not by a listener"
+        assert entry.state is ConfigEntryState.SETUP_RETRY
+        assert entry.reason == problem
+        issue = ir.async_get(hass).async_get_issue(DOMAIN, "ports_unavailable")
+        assert issue.translation_placeholders == {"problems": problem}
+    finally:
+        connection.close()
 
 
 async def test_a_downgrade_is_warned_about(hass, config_dir, caplog):
