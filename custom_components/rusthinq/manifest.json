@@ -1,6 +1,9 @@
 {
   "domain": "rusthinq",
   "name": "rusthinq",
+  "after_dependencies": [
+    "mqtt"
+  ],
   "codeowners": [
     "@3735943886"
   ],

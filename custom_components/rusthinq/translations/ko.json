@@ -134,6 +134,12 @@
       "settings": {
         "title": "설정",
         "description": "변경 사항을 저장하면 rusthinq가 재시작됩니다.",
+        "data": {
+          "publish_mqtt": "MQTT로 내보내기"
+        },
+        "data_description": {
+          "publish_mqtt": "가전을 Home Assistant MQTT 통합의 브로커로 내보내 Homey의 IL Device 앱처럼 IL 기기를 읽는 다른 시스템에서 쓸 수 있게 합니다(토픽 prefix: {prefix}). 그 브로커에 로그인할 수 있으면 누구나 가전을 제어할 수 있습니다."
+        },
         "sections": {
           "advanced": {
             "name": "고급: LG 브리지 DNS",
@@ -155,13 +161,15 @@
       "reset_required": "초기화하려면 확인란을 선택하세요.",
       "bridge_dns_empty": "DNS 서버를 하나 이상 입력하거나 시스템 리졸버를 선택하세요.",
       "bridge_dns_too_many": "DNS 서버는 최대 {max}개까지 입력할 수 있습니다.",
-      "bridge_dns_invalid": "DNS-over-HTTPS URL이나 DNS 서버 주소가 아닙니다: {problem}"
+      "bridge_dns_invalid": "DNS-over-HTTPS URL이나 DNS 서버 주소가 아닙니다: {problem}",
+      "mqtt_missing": "먼저 MQTT 통합을 설정하세요."
     },
     "abort": {
       "no_bridge": "이 rusthinq에는 LG 브리지가 없습니다.",
       "cloud_failed": "rusthinq가 처리하지 못했습니다: {problem}",
       "reset_failed": "초기화 후 rusthinq를 다시 시작하지 못했습니다.",
-      "backup": "[백업 페이지 열기]({page})에서 rusthinq의 포터블 백업(CA, 기기 기록, LG 계정)을 다운로드할 수 있습니다. 관리자만 열 수 있습니다."
+      "backup": "[백업 페이지 열기]({page})에서 rusthinq의 포터블 백업(CA, 기기 기록, LG 계정)을 다운로드할 수 있습니다. 관리자만 열 수 있습니다.",
+      "reload_failed": "rusthinq를 중지하지 못해 아무것도 바꾸지 않았습니다."
     }
   },
   "entity": {

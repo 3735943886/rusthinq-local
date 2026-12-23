@@ -372,8 +372,8 @@ class ManagementClient:
 
     async def clear(self, device: str) -> None:
         """Clear what the transport retains for a device, as a broker's retained topics are cleared; the IL consumer
-        then withdraws the device."""
-        for topic in self.retained_topics(device):
+        then withdraws the device. Its values go before its descriptor (il-mqtt.md M-11)."""
+        for topic in reversed(self.retained_topics(device)):
             await self._transport.publish(topic, "", qos=1, retain=True)
         self._descriptors.pop(device, None)
         self._labels.pop(device, None)
